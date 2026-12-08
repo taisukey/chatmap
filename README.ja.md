@@ -8,12 +8,12 @@
 # chat-map
 
 <p align="center">
-  <a href="https://github.com/taisukey/chat-map/releases"><img src="https://img.shields.io/github/v/release/taisukey/chat-map" alt="Latest release"></a>
-  <a href="https://github.com/taisukey/chat-map/actions/workflows/tests.yml"><img src="https://github.com/taisukey/chat-map/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/taisukey/chat-map/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/chat-map" alt="License: MIT"></a>
+  <a href="https://github.com/taisukey/chatmap/releases"><img src="https://img.shields.io/github/v/release/taisukey/chatmap" alt="Latest release"></a>
+  <a href="https://github.com/taisukey/chatmap/actions/workflows/tests.yml"><img src="https://github.com/taisukey/chatmap/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/taisukey/chatmap/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/chatmap" alt="License: MIT"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/chat-map/"><img src="docs/images/demo-button.svg" alt="See sample chat maps"></a>
+  <a href="https://taisukey.github.io/chatmap/"><img src="docs/images/demo-button.svg" alt="See sample chat maps"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 チャットが Main と多数の Side chat に枝分かれすると、全体像が見えなくなります。chat-map は各スレッドをノード、関係（分岐／引継ぎ／定期配信／関連）をエッジとして一枚の地図にし、日付スライダーと再生で「いつ何が生まれたか」まで辿れるエージェントスキルです。アプリではなく、AI アシスタントが従う指示書（スキル）です。
 
-**ライブデモ：[taisukey.github.io/chat-map](https://taisukey.github.io/chat-map/)** — このリポジトリの `docs/` フォルダから配信しています。目にするのは、このリポジトリのコードがそのまま動いている姿です。
+**ライブデモ：[taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — このリポジトリの `docs/` フォルダから配信しています。目にするのは、このリポジトリのコードがそのまま動いている姿です。
 
 ![chat-map デモ — 日ごとに育っていく地図](docs/images/demo-ja.gif)
 

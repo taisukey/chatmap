@@ -8,12 +8,12 @@
 # chat-map
 
 <p align="center">
-  <a href="https://github.com/taisukey/chat-map/releases"><img src="https://img.shields.io/github/v/release/taisukey/chat-map" alt="Latest release"></a>
-  <a href="https://github.com/taisukey/chat-map/actions/workflows/tests.yml"><img src="https://github.com/taisukey/chat-map/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/taisukey/chat-map/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/chat-map" alt="License: MIT"></a>
+  <a href="https://github.com/taisukey/chatmap/releases"><img src="https://img.shields.io/github/v/release/taisukey/chatmap" alt="Latest release"></a>
+  <a href="https://github.com/taisukey/chatmap/actions/workflows/tests.yml"><img src="https://github.com/taisukey/chatmap/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/taisukey/chatmap/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/chatmap" alt="License: MIT"></a>
 </p>
 <p align="center">
-  <a href="https://taisukey.github.io/chat-map/"><img src="docs/images/demo-button.svg" alt="See sample chat maps"></a>
+  <a href="https://taisukey.github.io/chatmap/"><img src="docs/images/demo-button.svg" alt="See sample chat maps"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 A map of your Muse chats: each thread a node, each branch, handover or recurring delivery an edge, on a timeline you can play back. It is a skill — instructions an AI assistant follows — not an app.
 
-**Live demo: [taisukey.github.io/chat-map](https://taisukey.github.io/chat-map/)** — the pages there are served from this repository's `docs/` folder, so what you see is the code in this repo, running.
+**Live demo: [taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — the pages there are served from this repository's `docs/` folder, so what you see is the code in this repo, running.
 
 ![chat-map demo — the landscape grows day by day](docs/images/demo-en.gif)
 
