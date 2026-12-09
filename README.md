@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-    <img src="docs/images/logo-light.svg" alt="chat-map logo" width="88">
+    <img src="docs/images/logo-light.svg" alt="chatmap logo" width="88">
   </picture>
 </p>
 
-# chat-map
+# chatmap
 
 <p align="center">
   <a href="https://github.com/taisukey/chatmap/releases"><img src="https://img.shields.io/github/v/release/taisukey/chatmap" alt="Latest release"></a>
@@ -24,7 +24,7 @@ A map of your Muse chats: each thread a node, each branch, handover or recurring
 
 **Live demo: [taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — the pages there are served from this repository's `docs/` folder, so what you see is the code in this repo, running.
 
-![chat-map demo — the landscape grows day by day](docs/images/demo-en.gif)
+![chatmap demo — the landscape grows day by day](docs/images/demo-en.gif)
 
 ## Use it
 

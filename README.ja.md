@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-    <img src="docs/images/logo-light.svg" alt="chat-map logo" width="88">
+    <img src="docs/images/logo-light.svg" alt="chatmap logo" width="88">
   </picture>
 </p>
 
-# chat-map
+# chatmap
 
 <p align="center">
   <a href="https://github.com/taisukey/chatmap/releases"><img src="https://img.shields.io/github/v/release/taisukey/chatmap" alt="Latest release"></a>
@@ -20,11 +20,11 @@
   <a href="README.md">English</a> · <b>日本語</b>
 </p>
 
-チャットが Main と多数の Side chat に枝分かれすると、全体像が見えなくなります。chat-map は各スレッドをノード、関係（分岐／引継ぎ／定期配信／関連）をエッジとして一枚の地図にし、日付スライダーと再生で「いつ何が生まれたか」まで辿れるエージェントスキルです。アプリではなく、AI アシスタントが従う指示書（スキル）です。
+チャットが Main と多数の Side chat に枝分かれすると、全体像が見えなくなります。chatmap は各スレッドをノード、関係（分岐／引継ぎ／定期配信／関連）をエッジとして一枚の地図にし、日付スライダーと再生で「いつ何が生まれたか」まで辿れるエージェントスキルです。アプリではなく、AI アシスタントが従う指示書（スキル）です。
 
 **ライブデモ：[taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — このリポジトリの `docs/` フォルダから配信しています。目にするのは、このリポジトリのコードがそのまま動いている姿です。
 
-![chat-map デモ — 日ごとに育っていく地図](docs/images/demo-ja.gif)
+![chatmap デモ — 日ごとに育っていく地図](docs/images/demo-ja.gif)
 
 ## 使い方
 

@@ -1,9 +1,9 @@
 ---
-name: chat-map
+name: chatmap
 description: Draw the user's conversation landscape as one map — every chat thread as a node, branch / handover / recurring-delivery / related edges between them, fused with a historic timeline the user can replay day by day. Use when the user asks for a map, graph or overview of their chats, side chats or threads, or wants the map refreshed after threads are added.
 ---
 
-# Chat Map
+# chatmap
 
 Draw the user's conversation landscape as one map: every chat thread (a main chat and its side chats / topic threads) as a node, the relations between them as edges, fused with a historic timeline so the map can be replayed day by day and watched growing. Born from a real 16-thread Muse landscape; no equivalent skill was found in public skill catalogs or a GitHub search at the time — the nearest neighbour, knowledge-graph-memory, turns session logs into Obsidian memory notes, which is a different job.
 
