@@ -64,8 +64,14 @@ JSON を渡せば、グラフ／カード／ツリー。依存ゼロ、単一 HT
 <p><a class="btn" href="examples/chat-en.html">Live demo (EN)</a><a class="btn" href="examples/chat-ja.html">Live demo (JA)</a><a class="btn" href="examples/">Examples</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 
 <h2>## What it is</h2>
-<p>A tiny viewer for relationship data — chats, parts, notes, anything with nodes and edges. Feed it one JSON object and it renders three reading views of the same data: an interactive graph (drag, timeline playback, search, new-arrival highlight), cards for scanning, and a collapsible tree for reading from a folded state.
-No build step, no CDN, no tracking. It runs from a single HTML file, even offline or from file://.</p>
+<p>A tiny viewer for relationship data — chats, parts, notes, anything with nodes and edges.
+Feed it one JSON object and it renders three reading views of the same data:</p>
+<ul>
+<li>an interactive graph — drag, timeline playback, search, new-arrival highlight</li>
+<li>cards, for scanning</li>
+<li>a collapsible tree, for reading from a folded state</li>
+</ul>
+<p>No build step, no CDN, no tracking. It runs from a single HTML file, even offline or from file://.</p>
 
 <h2>## Data shape</h2>
 <p>{ nodes: [{ id, label, cluster, day, role }], edges: [{ a, b, t, day }], events: [{ day, text }] }
@@ -74,7 +80,7 @@ That is the whole contract. Clusters group nodes; day drives the timeline and th
 <h2>## Get it</h2>
 <ul>
 <li><a href="https://github.com/taisukey/chatmap">GitHub repository</a> — templates, tests and README</li>
-<li>Default template: assets/chat-map-template-v21.html — copy it, swap the data, done</li>
+<li>Default template: assets/chat-map-template-v22.html — copy it, swap the data, done</li>
 <li>Made by <a href="https://studiotico.com/">Studio Tico</a></li>
 </ul>
 
