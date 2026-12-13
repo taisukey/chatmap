@@ -18,10 +18,14 @@ TEMPLATES = {
     "v1": "chat-map-template.html",
     "v2": "chat-map-template-v2.html",
     "v2.1": "chat-map-template-v21.html",
+    "v2.2": "chat-map-template-v22.html",
+    "v2.3": "chat-map-template-v23.html",
 }
 CONTROLS = {
     "v2": ("cmxVGraph", "cmxVCards", "cmxTStd", "cmxTDark"),
     "v2.1": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
+    "v2.2": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
+    "v2.3": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
 }
 
 
@@ -198,8 +202,8 @@ def check_control(version, control):
     return "button found"
 
 
-def check_tone_cycle():
-    controller = next((script for script in Markup(template("v2.1")).scripts
+def check_tone_cycle(version):
+    controller = next((script for script in Markup(template(version)).scripts
                        if 'getElementById("cmxToneBtn")' in script), "")
     require(re.search(r'\btoneOrder\s*=\s*\[\s*"std"\s*,\s*"dark"\s*,\s*"mono"\s*\]',
                       controller),
@@ -207,15 +211,15 @@ def check_tone_cycle():
     return "controller defines the std, dark, mono cycle"
 
 
-def check_vault_ios():
-    markup = Markup(template("v2.1"))
+def check_vault_ios(version):
+    markup = Markup(template(version))
     require(any(re.search(r"\bDATA\.vaultIOS\b", script) for script in markup.scripts),
             "missing DATA.vaultIOS reference")
     return "DATA.vaultIOS referenced"
 
 
-def check_note_vault(builder, helper):
-    markup = Markup(template("v2.1"))
+def check_note_vault(version, builder, helper):
+    markup = Markup(template(version))
     declaration = rf"\bfunction\s+{helper}\(\)"
     call = rf"\bfunction\s+{builder}\([^)]*\)\{{[^}}]*encodeURIComponent\({helper}\(\)\)"
     require(any(re.search(declaration, script) and re.search(call, script)
@@ -224,29 +228,29 @@ def check_note_vault(builder, helper):
     return f"{builder} uses {helper}"
 
 
-def check_v21_element(element):
-    count = Markup(template("v2.1")).ids.count(element)
+def check_element(version, element):
+    count = Markup(template(version)).ids.count(element)
     require(count == 1, f"expected one element with ID {element}, found {count}")
     return "element found"
 
 
-def check_search_jump(name):
+def check_search_jump(version, name):
     definition = rf"window\.{name}\s*=\s*function\s*\(id\)"
     require(any(re.search(definition, script)
-                for script in Markup(template("v2.1")).scripts),
+                for script in Markup(template(version)).scripts),
             f"expected a definition for {name}")
     return "jump function defined"
 
 
-def check_card_node_id():
+def check_card_node_id(version):
     require(any(re.search(r'card\.setAttribute\("data-nid",\s*n\.id\)', script)
-                for script in Markup(template("v2.1")).scripts),
+                for script in Markup(template(version)).scripts),
             "expected cards to carry their node ID in data-nid")
     return "cards carry data-nid"
 
 
-def check_browser_url():
-    markup = Markup(template("v2.1"))
+def check_browser_url(version):
+    markup = Markup(template(version))
     require(any("window.hatchWidget.getState" in script
                 and re.search(r'\.setAttribute\("href",\s*window\.CM_DATA\.browserUrl\)', script)
                 for script in markup.scripts),
@@ -254,8 +258,8 @@ def check_browser_url():
     return "controller wires browserUrl"
 
 
-def check_seen_day():
-    controller = next((script for script in Markup(template("v2.1")).scripts
+def check_seen_day(version):
+    controller = next((script for script in Markup(template(version)).scripts
                        if "window.hatchWidget.getState" in script), "")
     require(re.search(r"\bst\.seenDay\s*=\s*s\.seenDay\b", controller),
             "expected the controller to read stored seenDay")
@@ -264,17 +268,17 @@ def check_seen_day():
     return "controller reads and persists seenDay"
 
 
-def check_new_marker():
+def check_new_marker(version):
     require(any(re.search(r'createElementNS\(NS,\s*"polygon"\).*?'
                           r'setAttribute\("class",\s*"cmx-newmark"\)',
                           script, re.DOTALL)
-                for script in Markup(template("v2.1")).scripts),
+                for script in Markup(template(version)).scripts),
             "expected an SVG polygon with class cmx-newmark")
     return "new arrival marker uses an SVG polygon"
 
 
-def check_previous_batch():
-    controller = next((script for script in Markup(template("v2.1")).scripts
+def check_previous_batch(version):
+    controller = next((script for script in Markup(template(version)).scripts
                        if "window.hatchWidget.getState" in script), "")
     for field in ("lastNew", "lastSeen"):
         require(re.search(rf"\bst\.{field}\s*=\s*s\.{field}\b", controller),
@@ -360,7 +364,7 @@ def check_scrub(denylist):
 
 def check_kit_identity():
     """The zoom kit and the pointer bridge are one shared kit pasted into
-    all three templates; they must stay byte-identical so a fix lands
+    every template; they must stay byte-identical so a fix lands
     everywhere or nowhere."""
     def block(lines, start, end):
         i = next(i for i, line in enumerate(lines) if line.startswith(start))
@@ -368,7 +372,7 @@ def check_kit_identity():
         return "\n".join(lines[i:j])
 
     kits = []
-    for version in ("v1", "v2", "v2.1"):
+    for version in TEMPLATES:
         lines = template(version).split("\n")
         kits.append((
             block(lines, "var VB=", "/* Pointer Events bridge"),
@@ -379,10 +383,10 @@ def check_kit_identity():
             tuple(line for line in lines
                   if "cg2ZoomIn" in line and "<button" in line),
         ))
-    require(kits[0] == kits[1] == kits[2],
+    require(all(kit == kits[0] for kit in kits[1:]),
             "shared kit (zoom JS / bridge / zoom CSS / zoom buttons) "
             "diverged between templates")
-    return "zoom kit + pointer bridge byte-identical in v1 / v2 / v2.1"
+    return "zoom kit + pointer bridge byte-identical in " + " / ".join(TEMPLATES)
 
 
 def check_smoke():
@@ -420,7 +424,7 @@ def main():
             results.append(True)
 
     def current_allowed():
-        return allowed_values(Markup(template("v2.1")))
+        return allowed_values(Markup(template("v2.3")))
 
     def check_external():
         validate(read_json(args.data), *current_allowed())
@@ -441,25 +445,32 @@ def main():
             check(f"{version} definition count", check_definition, version)
             for control in CONTROLS.get(version, ()):
                 check(f"{version} {control}", check_control, version, control)
-            if version == "v2.1":
-                check("v2.1 tone cycle", check_tone_cycle)
-                check("v2.1 vaultIOS", check_vault_ios)
-                check("v2.1 graph note vault", check_note_vault, "noteURL", "vaultName")
-                check("v2.1 card note vault", check_note_vault, "noteURL2", "vaultName2")
+            if version in ("v2.1", "v2.2", "v2.3"):
+                check(f"{version} tone cycle", check_tone_cycle, version)
+                check(f"{version} vaultIOS", check_vault_ios, version)
+                check(f"{version} graph note vault", check_note_vault, version, "noteURL", "vaultName")
+                check(f"{version} card note vault", check_note_vault, version, "noteURL2", "vaultName2")
                 for element in ("cmxBrowserSeg", "cmxBrowserBtn", "cmxHelpBrowser"):
-                    check(f"v2.1 {element}", check_v21_element, element)
-                check("v2.1 browserUrl", check_browser_url)
-                check("v2.1 seenDay", check_seen_day)
+                    check(f"{version} {element}", check_element, version, element)
+                check(f"{version} browserUrl", check_browser_url, version)
+                check(f"{version} seenDay", check_seen_day, version)
                 for element in ("cmxNewChip", "cmxNewCount", "cmxNewPanel"):
-                    check(f"v2.1 {element}", check_v21_element, element)
-                check("v2.1 previous batch", check_previous_batch)
-                check("v2.1 new arrival marker", check_new_marker)
+                    check(f"{version} {element}", check_element, version, element)
+                check(f"{version} previous batch", check_previous_batch, version)
+                check(f"{version} new arrival marker", check_new_marker, version)
                 for element in ("cmxSearchBtn", "cmxSearchRow", "cmxSearchInput",
                                 "cmxSearchResults"):
-                    check(f"v2.1 {element}", check_v21_element, element)
+                    check(f"{version} {element}", check_element, version, element)
                 for jump in ("CM_cardGo", "CM_treeGo"):
-                    check(f"v2.1 {jump}", check_search_jump, jump)
-                check("v2.1 card data-nid", check_card_node_id)
+                    check(f"{version} {jump}", check_search_jump, version, jump)
+                check(f"{version} card data-nid", check_card_node_id, version)
+            if version in ("v2.2", "v2.3"):
+                for element in ("cmxFrom", "cmxTo", "cmxPeriodCount"):
+                    check(f"{version} {element}", check_element, version, element)
+            if version == "v2.3":
+                for element in ("cmxBadgeRow", "cmxPeriodBadge",
+                                "cmxPeriodBadgeText", "cmxPeriodBadgeClear"):
+                    check(f"{version} {element}", check_element, version, element)
             check(f"{version} sample CM_DATA", check_sample, version)
 
         for rule in ("duplicate_node_id", "edge_to_missing_node", "event_to_missing_node",
