@@ -26,7 +26,12 @@ A map of your Muse chats: each thread a node, each branch, handover or recurring
 
 ![chatmap demo — the landscape grows day by day](docs/images/demo-en.gif)
 
-## Use it
+## Two ways to use it
+
+- **A. Standalone viewer** — download one HTML file, swap in your JSON, open it. No install, no build. → [Standalone viewer](#standalone-viewer--one-html-file-your-data)
+- **B. Muse skill** — hand this repository to your assistant and ask "Map my chats." → [Use it](#use-it--as-a-muse-skill)
+
+## Use it — as a Muse skill
 
 1. Give this repository to your Muse assistant (or install the skill).
 2. Ask: **“Map my chats.”**
@@ -51,19 +56,20 @@ What changed in each version is in the commit history and the releases; the demo
 
 ## Which template should I use?
 
-The skill renders with `assets/chat-map-template-v22.html` (v2.2, current), which carries everything: graph / cards / tree, search with a date-range filter, the new-arrival highlight, and the three tones. (The file name follows the template generation, not the release number.) Older templates stay in the repo:
+The skill renders with `assets/chat-map-template-v23.html` (v2.3, current), which carries everything: graph / cards / tree, search with a date-range filter that stays applied until you clear it, the new-arrival highlight, and the three tones. (The file name follows the template generation, not the release number.) Older templates stay in the repo:
 
 - **v1** (`assets/chat-map-template.html`) — the original graph-only map, the lightest option.
 - **v2** (`assets/chat-map-template-v2.html`) — graph + cards, from before the tree view and the mono tone.
-- **v2.1** (`assets/chat-map-template-v21.html`) — v2.2 without the date-range filter.
+- **v2.1** (`assets/chat-map-template-v21.html`) — no date-range filter.
+- **v2.2** (`assets/chat-map-template-v22.html`) — the date-range filter, before it learned to stay applied.
 
-## The same viewer on your own website
+## Standalone viewer — one HTML file, your data
 
 Nothing about the viewer is specific to chats. Give it nodes and edges as JSON — a family tree, a team chart, the parts of a machine — and it draws the network. One HTML file on your site, your data swapped in; no install, no tracking, works offline. If you can edit HTML: plain SVG in a single file, one JSON contract, nodes stay in the DOM (searchable, styleable via CSS variables, readable by screen readers in the card and tree views).
 
 No Node.js, no npm, no build step. Three steps:
 
-1. Download [`assets/chat-map-template-v22.html`](assets/chat-map-template-v22.html) and rename it to `my-map.html`.
+1. Download [`assets/chat-map-template-v23.html`](assets/chat-map-template-v23.html) and rename it to `my-map.html`.
 2. Open it in a text editor and search for `window.CM_DATA`.
 3. Replace that one object with your data, save, and double-click the file.
 
@@ -122,8 +128,9 @@ Optional: timeline entries can link to Obsidian summary notes via `obsidian://` 
 <summary><b>Layout</b></summary>
 
 - `SKILL.md` — the skill itself
-- `assets/chat-map-template-v22.html` — the unified widget (graph / cards / tree × standard / dark / mono, date-range filter)
-- `assets/chat-map-template-v21.html` — the previous unified widget (no date-range filter)
+- `assets/chat-map-template-v23.html` — the unified widget (graph / cards / tree × standard / dark / mono, date-range filter that stays applied)
+- `assets/chat-map-template-v22.html` — the previous unified widget (date-range filter)
+- `assets/chat-map-template-v21.html` — no date-range filter
 - `assets/chat-map-template-v2.html` — graph / cards only
 - `assets/chat-map-template.html` — the original graph-only template (v1)
 - `keifu/` — a pointer to keifu's own repository (the component moved out on 2026-11-27)
