@@ -39,6 +39,7 @@ p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .btn:hover{background:var(--hl);color:#000;border-color:var(--hl)}
 .card{border:1px solid var(--color-line);padding:10px 14px;margin:0 0 10px}
 .card b{display:block}
+pre{border:1px solid var(--color-line);padding:10px 14px;overflow-x:auto;margin:0 0 10px}
 .card span{color:var(--color-fg3)}
 ul{padding-left:18px;margin:0 0 10px}
 footer{margin-top:44px;color:var(--color-fg3);border-top:1px solid var(--color-line-soft);padding-top:10px}
@@ -62,6 +63,8 @@ button.btn{font:inherit;background:none;color:inherit;cursor:pointer}
 Zero dependencies, one HTML file.
 JSON を渡せば、グラフ／カード／ツリー。依存ゼロ、単一 HTML。</p>
 <p><a class="btn" href="examples/chat-en.html">Live demo (EN)</a><a class="btn" href="examples/chat-ja.html">ライブデモ（日本語）</a><a class="btn" href="examples/">Examples</a><button class="btn" type="button" id="modeBtn">mode: system</button></p>
+<p><img src="images/graph-en.png" alt="chatmap graph view — chats as nodes, relations as edges, on a timeline" style="max-width:100%;border:1px solid var(--color-line)"></p>
+<p class="muted">The graph face. Drag to move, press play and watch it grow day by day. Cards and tree are one tap away in the live demo.</p>
 
 <h2>## What it is</h2>
 <p>A tiny viewer for relationship data — chats, parts, notes, anything with nodes and edges.
@@ -71,16 +74,25 @@ Feed it one JSON object and it renders three reading views of the same data:</p>
 <li>cards, for scanning</li>
 <li>a collapsible tree, for reading from a folded state</li>
 </ul>
-<p>No build step, no CDN, no tracking. It runs from a single HTML file, even offline or from file://.</p>
+<p>No Node.js, no npm, no build step, no CDN, no tracking. Open the HTML file and it runs — even offline or from file://.</p>
 
 <h2>## Data shape</h2>
-<p>{ nodes: [{ id, label, cluster, day, role }], edges: [{ a, b, t, day }], events: [{ day, text }] }
-That is the whole contract. Clusters group nodes; day drives the timeline and the new-arrival highlight.</p>
+<p>One object, swapped into the template:</p>
+<pre>window.CM_DATA = {
+  dates: ["2026-01-01", "2026-01-02"],   // the timeline axis
+  nodes: [
+    { id: "main", label: "Main chat", cluster: "hub", day: 0, role: "start" },
+    { id: "side", label: "Side chat", cluster: "env", day: 1, role: "branch" }
+  ],
+  edges: [ { a: "main", b: "side", t: "branch", day: 1 } ],
+  events: [ { day: 1, text: "Side chat branched off" } ]
+};</pre>
+<p><code>day</code> is an index into <code>dates</code>; <code>a</code> / <code>b</code> are node ids; <code>t</code> is one of branch / handover / recurring / related. Clusters group nodes; day drives the timeline and the new-arrival highlight. That is the whole contract.</p>
 
 <h2>## Get it</h2>
 <ul>
 <li><a href="https://github.com/taisukey/chatmap">GitHub repository</a> — templates, tests and README</li>
-<li>Default template: assets/chat-map-template-v22.html — copy it, swap the data, done</li>
+<li>Default template: <a href="https://github.com/taisukey/chatmap/blob/main/assets/chat-map-template-v22.html">assets/chat-map-template-v22.html</a> — download it, open it in a text editor, find <code>window.CM_DATA</code>, replace that one object with your data, save, double-click. Done.</li>
 <li>Made by <a href="https://studiotico.com/">Studio Tico</a></li>
 </ul>
 

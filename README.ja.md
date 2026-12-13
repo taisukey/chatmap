@@ -51,14 +51,35 @@ h.setLayout("hierarchy");   // or "force" / "timeline"
 
 ## どのテンプレートを使うか
 
-スキルは `assets/chat-map-template-v21.html` で描画します。グラフ／カード／ツリー、検索、新着ハイライト、色調3種の全部入りです（ファイル名はリリース番号でなくテンプレートの世代を表します）。古いテンプレートもリポジトリに残しています：
+スキルは `assets/chat-map-template-v22.html`（v2.2、現行）で描画します。グラフ／カード／ツリー、期間フィルタ付き検索、新着ハイライト、色調3種の全部入りです（ファイル名はリリース番号でなくテンプレートの世代を表します）。古いテンプレートもリポジトリに残しています：
 
 - **v1**（`assets/chat-map-template.html`）— 初代のグラフだけの地図。いちばん軽い選択です
 - **v2**（`assets/chat-map-template-v2.html`）— グラフ＋カード。ツリー表示と mono の色調が入る前の版です
+- **v2.1**（`assets/chat-map-template-v21.html`）— 期間フィルタが入る前の版です
 
 ## 自分のサイトで同じビューアを
 
-ビューアのどこにも、チャット専用の部分はありません。ノードとエッジを JSON で渡せば —— 家系図、チームの構成図、機械の部品 —— ネットワークを描きます。自分のサイトに HTML ファイル1つ、データを差し替えるだけ。インストールも追跡もなく、オフラインでも動きます。技術的には：単一ファイルの素の SVG、JSON の契約は1つ、ノードは DOM に残ります（検索でき、CSS 変数で見た目を変えられ、カードとツリーの見方ではスクリーンリーダーでも読めます）。
+ビューアのどこにも、チャット専用の部分はありません。ノードとエッジを JSON で渡せば —— 家系図、チームの構成図、機械の部品 —— ネットワークを描きます。自分のサイトに HTML ファイル1つ、データを差し替えるだけ。インストールも追跡もなく、オフラインでも動きます。HTML を編集できるなら：単一ファイルの素の SVG、JSON の契約は1つ、ノードは DOM に残ります（検索でき、CSS 変数で見た目を変えられ、カードとツリーの見方ではスクリーンリーダーでも読めます）。
+
+Node.js も npm もビルドも要りません。手順は3つです：
+
+1. [`assets/chat-map-template-v22.html`](assets/chat-map-template-v22.html) をダウンロードして `my-map.html` に名前を変える
+2. テキストエディタで開き、`window.CM_DATA` を検索する
+3. そのオブジェクト1つを自分のデータに置き換えて保存し、ダブルクリックで開く
+
+```js
+window.CM_DATA = {
+  dates: ["2026-01-01", "2026-01-02"],   // 時間軸
+  nodes: [
+    { id: "main", label: "Main chat", cluster: "hub", day: 0, role: "起点" },
+    { id: "side", label: "Side chat", cluster: "env", day: 1, role: "分岐" }
+  ],
+  edges: [ { a: "main", b: "side", t: "branch", day: 1 } ],
+  events: [ { day: 1, text: "Side chat が分岐" } ]
+};
+```
+
+`day` は `dates` の何番目かを表す番号、`a` / `b` はノードの `id`、`t` は `branch` / `handover` / `recurring` / `related` のどれかです。契約はこれだけです。
 
 <details>
 <summary><b>作られるもの</b></summary>
@@ -101,7 +122,8 @@ h.setLayout("hierarchy");   // or "force" / "timeline"
 <summary><b>構成</b></summary>
 
 - `SKILL.md` — スキルそのもの
-- `assets/chat-map-template-v21.html` — 統合ウィジェット（グラフ／カード／ツリー × 標準／ダーク／mono）
+- `assets/chat-map-template-v22.html` — 統合ウィジェット（グラフ／カード／ツリー × 標準／ダーク／mono、期間フィルタ付き）
+- `assets/chat-map-template-v21.html` — 1つ前の統合ウィジェット（期間フィルタなし）
 - `assets/chat-map-template-v2.html` — 前の統合ウィジェット（グラフ／カード）
 - `assets/chat-map-template.html` — 初代のグラフだけのテンプレート（v1）
 - `keifu/` — keifu 本体のリポジトリへの案内（部品は 2026-11-27 に移転）
