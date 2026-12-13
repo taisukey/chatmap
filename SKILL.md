@@ -13,7 +13,7 @@ Draw the user's conversation landscape as one map: every chat thread (a main cha
 - **v2** — `assets/chat-map-template-v2.html`: a unified widget that adds a grouped-cards view, a tone toggle and optional Obsidian links.
 - **v2.1** — `assets/chat-map-template-v21.html`: adds a third view (a foldable tree — clusters as folders, chats as files) and a third tone (monochrome “mono”: grey structure, monospace type, one yellow highlight for the selection).
 - **v2.2** — `assets/chat-map-template-v22.html`: adds a date-range filter to the search — from/to picked from the map's own date axis, filtering the timeline feed as well; results render as compact chips, and clicking the date readout filters to that single day.
-- **v2.3 (current)** — `assets/chat-map-template-v23.html`: the date-range filter now stays applied after the search row closes, shown as a badge with a × to clear it; counts follow the archived toggle everywhere; capped search results say how many more there are; dragging a node no longer selects it; the cards layout works without CSS Grid (iPad 3 / iOS 9); the date readout is a tappable pill and reads 全期間 (all periods) in the cards and tree views.
+- **v2.3 (current)** — `assets/chat-map-template-v23.html`: the date-range filter now stays applied after the search row closes, shown as a badge with a × to clear it; counts follow the archived toggle everywhere; capped search results say how many more there are; dragging a node no longer selects it; the whole template runs on iPad 3 / iOS 9 Safari (cards layout without CSS Grid; no NodeList.forEach, SVG classList, or toggle-with-force); the date readout is a tappable pill and reads 全期間 (all periods) in the cards and tree views.
 
 ## Trigger
 
