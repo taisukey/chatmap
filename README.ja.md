@@ -37,6 +37,9 @@
 2. 「私のチャットの地図を作って」と頼みます
 3. 自分のスレッドの地図が、HTML ファイル1つで返ってきます
 
+**コーディングエージェント向け:** スキルを同梱しています。`npx skills add taisukey/chatmap`
+で、CM_DATA の形と Historic Timeline の文法をエージェントへ教えられます。
+
 ## keifu — ビューア単体で
 
 土台のビューアは **keifu（系譜）** として単体でも公開しています（依存ゼロの1ファイル）。keifu は 2026-11-27 に独立リポジトリへ移りました —— [github.com/taisukey/keifu](https://github.com/taisukey/keifu)、npm では [`@taisukey/keifu`](https://www.npmjs.com/package/@taisukey/keifu) です。このリポジトリの `keifu/` フォルダは、移転先への案内として残しています。

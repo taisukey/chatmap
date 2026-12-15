@@ -37,6 +37,10 @@ A map of your Muse chats: each thread a node, each branch, handover or recurring
 2. Ask: **“Map my chats.”**
 3. You get back one HTML file with the map of your own threads.
 
+**For coding agents:** a skill is included — `npx skills add taisukey/chatmap`
+teaches your agent the CM_DATA shape and the historic-timeline grammar, so
+it builds a thread map without guessing.
+
 ## keifu — the viewer on its own
 
 The viewer underneath also ships separately as **keifu** （系譜， "lineage"): one zero-dependency file. keifu moved into its own repository on 2026-11-27 — [github.com/taisukey/keifu](https://github.com/taisukey/keifu), also on npm as [`@taisukey/keifu`](https://www.npmjs.com/package/@taisukey/keifu). The `keifu/` folder here is kept as a pointer.
