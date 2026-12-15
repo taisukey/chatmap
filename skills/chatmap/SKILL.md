@@ -1,6 +1,6 @@
 ---
 name: chatmap
-description: Draw a landscape of conversation threads — a main chat and its side chats or topic threads — as one map of nodes and relation edges, fused with a historic timeline that replays day by day. Use when the user asks for a map, graph, or overview of their chats or threads, wants to see how topics branched and handed over, or wants the map refreshed after new threads are added.
+description: Reference for the chatmap data grammar (window.CM_DATA: dates/nodes/edges/events) and template views — draw a landscape of conversation threads as one map of nodes and relation edges, fused with a historic timeline. Use when building or editing a chatmap page or data file, or explaining the grammar to another agent. This skill covers the grammar and rendering only, not any particular user's map operations (refreshing a personal map, notes, or sync jobs).
 ---
 
 # chatmap
