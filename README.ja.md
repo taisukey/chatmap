@@ -22,6 +22,8 @@
 
 > keifu-family：縦型利用層・beta
 
+**どの AI でも、どの会話でも使えます。** chatmap は Muse のチャット地図として生まれましたが、文法に Muse 専用の部分はありません。スレッドが ChatGPT や Gemini にあっても、題名と日付の素のリストでも、同じように地図になります。
+
 チャットが Main と多数の Side chat に枝分かれすると、全体像が見えなくなります。chatmap は各スレッドをノード、関係（分岐／引継ぎ／定期配信／関連）をエッジとして一枚の地図にし、日付スライダーと再生で「いつ何が生まれたか」まで辿れるエージェントスキルです。アプリではなく、AI アシスタントが従う指示書（スキル）です。
 
 **ライブデモ：[taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — このリポジトリの `docs/` フォルダから配信しています。目にするのは、このリポジトリのコードがそのまま動いている姿です。
@@ -91,6 +93,39 @@ window.CM_DATA = {
 ```
 
 `day` は `dates` の何番目かを表す番号、`a` / `b` はノードの `id`、`t` は `branch` / `handover` / `recurring` / `related` のどれかです。契約はこれだけです。
+
+### 他の AI の書き出しから
+
+変換ツールのインストールは要りません。対応付けは小さいので、手でも、どの
+アシスタントに頼んでもできます。書き出しの形が何であれ —— ChatGPT の
+`conversations.json`、Gemini のテイクアウト、スレッド題名の表 ——
+必要なのはスレッドごとに4つだけです。安定した id、題名、始まった日、
+どのスレッドから生まれたか、です。
+
+| 書き出し側 | CM_DATA 側 |
+|---|---|
+| 会話 id | `nodes[].id` |
+| 題名 | `nodes[].label` |
+| 作成日 | `dates` の項目と、その番号を `nodes[].day` へ |
+| 親／分岐元のスレッド | エッジ `{ a: 親, b: これ, t: "branch", day }` |
+| 話題やフォルダ | `nodes[].cluster`（短い言葉なら何でも。色を選ぶだけです） |
+
+架空の2スレッドの書き出しは、こうなります。
+
+```js
+window.CM_DATA = {
+  dates: ["2026-03-01", "2026-03-04"],
+  nodes: [
+    { id: "trip-planning", label: "旅行の計画", cluster: "life", day: 0, role: "起点" },
+    { id: "hotel-shortlist", label: "ホテル候補", cluster: "life", day: 1, role: "分岐" }
+  ],
+  edges: [ { a: "trip-planning", b: "hotel-shortlist", t: "branch", day: 1 } ],
+  events: [ { day: 1, text: "ホテル候補が分岐" } ]
+};
+```
+
+書き出しに記録のない関係 —— 引継ぎや定期配信 —— は、記憶から足しても、
+省いても構いません。地図に会話の本文は要りません。題名と日付で足ります。
 
 <details>
 <summary><b>作られるもの</b></summary>
@@ -163,7 +198,7 @@ python3 tests/run_tests.py
 
 **自分の会話でも使えますか？** 使えます —— 地図は自分の記録から作ります。Side chat を使う人ほど向いています：スレッドと引継ぎが多いほど、描く価値のある景色になります。
 
-**他の AI エージェントでは？** スキルは標準の agent-skills 形式（`SKILL.md`）なので、対応するエージェントなら従えるはずです。検証は Muse のみです。
+**他の AI エージェントでは？** 使えます。スキルは標準の agent-skills 形式（`SKILL.md`）で、ビューアは JSON 契約を持つ HTML ファイル1つです。どちらも Muse に依存しません。生まれた場所は Muse で、日々の検証もそこですが、他のエージェントも同じ指示に従えます。
 
 </details>
 

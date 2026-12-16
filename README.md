@@ -22,6 +22,8 @@
 
 > keifu-family: vertical application layer · beta
 
+**Works with any AI, and any conversation.** chatmap began as a map of Muse chats, but nothing in the grammar is Muse-specific: if your threads live in ChatGPT, Gemini, or a plain list of titles and dates, they map the same way.
+
 A map of your Muse chats: each thread a node, each branch, handover or recurring delivery an edge, on a timeline you can play back. It is a skill — instructions an AI assistant follows — not an app.
 
 **Live demo: [taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — the pages there are served from this repository's `docs/` folder, so what you see is the code in this repo, running.
@@ -92,6 +94,39 @@ window.CM_DATA = {
 ```
 
 `day` is an index into `dates`; `a` / `b` are node ids; `t` is one of `branch` / `handover` / `recurring` / `related`. That is the whole contract.
+
+### From another AI's export
+
+No converter to install: the mapping is small enough to do by hand, or to hand to
+any assistant. Whatever the export shape — ChatGPT's `conversations.json`,
+a Gemini takeout, a spreadsheet of thread titles — you only need four facts per
+thread: a stable id, a title, the day it started, and which thread it came from.
+
+| In the export | In CM_DATA |
+|---|---|
+| conversation id | `nodes[].id` |
+| title | `nodes[].label` |
+| created date | an entry in `dates`, its index in `nodes[].day` |
+| parent / branched-from thread | an edge `{ a: parent, b: this, t: "branch", day }` |
+| topic or folder | `nodes[].cluster` (any short word; it only picks a colour) |
+
+A fictional two-thread export becomes:
+
+```js
+window.CM_DATA = {
+  dates: ["2026-03-01", "2026-03-04"],
+  nodes: [
+    { id: "trip-planning", label: "Trip planning", cluster: "life", day: 0, role: "start" },
+    { id: "hotel-shortlist", label: "Hotel shortlist", cluster: "life", day: 1, role: "branch" }
+  ],
+  edges: [ { a: "trip-planning", b: "hotel-shortlist", t: "branch", day: 1 } ],
+  events: [ { day: 1, text: "Hotel shortlist branched off" } ]
+};
+```
+
+Relations the export does not record — handovers, recurring deliveries — are
+yours to add from memory, or to leave out. The map never needs message bodies:
+titles and dates are enough.
 
 <details>
 <summary><b>What it produces</b></summary>
@@ -164,7 +199,7 @@ The same validator can check an exported data file on its own: `python3 tests/ru
 
 **Will it work with my conversations?** Yes — the map is built from your own record. It helps most if you use side chats: the more threads and handovers, the more the landscape is worth drawing.
 
-**Other AI agents?** The skill uses the standard agent-skills format (`SKILL.md`), so compatible agents may follow it. Verified with Muse only.
+**Other AI agents?** Yes. The skill uses the standard agent-skills format (`SKILL.md`), and the viewer is one HTML file with a JSON contract — neither depends on Muse. It was born there, and that is where it is verified daily; other agents follow the same instructions.
 
 </details>
 
