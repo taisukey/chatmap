@@ -13,6 +13,32 @@ tree — with standard, dark, and monochrome tones. It is a single HTML
 template with no build step; data enters through one object,
 `window.CM_DATA`.
 
+## When to use / when not to
+
+keifu-family: vertical application layer, beta. It applies the
+family grammar to one subject: conversation threads.
+
+Use chatmap when:
+
+- Building or editing a chatmap page or its `window.CM_DATA`
+  (dates/nodes/edges/events).
+- The subject is how conversation threads branched, handed over,
+  or recur, replayed day by day on a historic timeline.
+- Explaining the CM_DATA grammar or template views to another
+  agent.
+
+Do not use chatmap when:
+
+- The task is operating someone's personal map — refreshing it,
+  writing its notes, or running its sync jobs. This skill covers
+  the grammar and rendering only.
+- The data is a BOM or a lineage of parts and revisions — that is
+  keifu's seat.
+- The question is the composition of one tree, at a glance or by
+  drilling in — that is ohgi's / holon's seat.
+- A generic graph view is needed for data that is not conversation
+  threads — that is keifu's seat.
+
 ## The data (minimum shape)
 
 ```html

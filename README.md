@@ -20,6 +20,8 @@
   <b>English</b> · <a href="README.ja.md">日本語</a>
 </p>
 
+> keifu-family: vertical application layer · beta
+
 A map of your Muse chats: each thread a node, each branch, handover or recurring delivery an edge, on a timeline you can play back. It is a skill — instructions an AI assistant follows — not an app.
 
 **Live demo: [taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — the pages there are served from this repository's `docs/` folder, so what you see is the code in this repo, running.
