@@ -20,7 +20,7 @@
   <a href="README.md">English</a> · <b>日本語</b>
 </p>
 
-> keifu-family：縦型利用層・beta
+> keifu-family：バーティカル・アプリケーション・レイヤー・beta
 
 **どの AI でも、どの会話でも使えます。** chatmap は Muse のチャット地図として生まれましたが、文法に Muse 専用の部分はありません。スレッドが ChatGPT や Gemini にあっても、題名と日付の素のリストでも、同じように地図になります。
 
