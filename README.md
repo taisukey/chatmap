@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/taisukey/chatmap/releases"><img src="https://img.shields.io/github/v/release/taisukey/chatmap" alt="Latest release"></a>
   <a href="https://github.com/taisukey/chatmap/actions/workflows/tests.yml"><img src="https://github.com/taisukey/chatmap/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/taisukey/chatmap/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/chatmap" alt="License: MIT"></a>
+  <a href="https://github.com/taisukey/chatmap/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taisukey/chatmap" alt="License: MIT"></a> <a href="https://deepwiki.com/taisukey/chatmap"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 <p align="center">
   <a href="https://taisukey.github.io/chatmap/"><img src="docs/images/demo-button.svg" alt="See sample chat maps"></a>
@@ -18,8 +18,6 @@
 
 <p align="center">
   <b>English</b> · <a href="README.ja.md">日本語</a>
-
-<a href="https://deepwiki.com/taisukey/chatmap"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 
 > keifu-family: vertical application layer · beta
