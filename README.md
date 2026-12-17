@@ -18,6 +18,8 @@
 
 <p align="center">
   <b>English</b> · <a href="README.ja.md">日本語</a>
+
+- DeepWiki (AI-generated overview): https://deepwiki.com/taisukey/chatmap
 </p>
 
 > keifu-family: vertical application layer · beta
