@@ -19,8 +19,7 @@
 <p align="center">
   <b>English</b> · <a href="README.ja.md">日本語</a>
 
-- DeepWiki (AI-generated overview): https://deepwiki.com/taisukey/chatmap
-[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/taisukey/chatmap)
+<a href="https://deepwiki.com/taisukey/chatmap"><img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"></a>
 </p>
 
 > keifu-family: vertical application layer · beta
