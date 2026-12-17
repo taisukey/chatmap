@@ -30,6 +30,8 @@
 
 **ライブデモ：[taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — このリポジトリの `docs/` フォルダから配信しています。目にするのは、このリポジトリのコードがそのまま動いている姿です。
 
+引用ドロワーの試作（架空データのみ）：[sample-quote-drawer](https://taisukey.github.io/chatmap/sample-quote-drawer.html)
+
 ![chatmap デモ — 日ごとに育っていく地図](docs/images/demo-ja.gif)
 
 ## 使い方2つ

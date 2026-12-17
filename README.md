@@ -30,6 +30,8 @@ A map of your Muse chats: each thread a node, each branch, handover or recurring
 
 **Live demo: [taisukey.github.io/chatmap](https://taisukey.github.io/chatmap/)** — the pages there are served from this repository's `docs/` folder, so what you see is the code in this repo, running.
 
+Quote drawer prototype (fictional data only): [sample-quote-drawer](https://taisukey.github.io/chatmap/sample-quote-drawer.en.html)
+
 ![chatmap demo — the landscape grows day by day](docs/images/demo-en.gif)
 
 ## Two ways to use it
