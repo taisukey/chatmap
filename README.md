@@ -205,6 +205,24 @@ The same validator can check an exported data file on its own: `python3 tests/ru
 
 </details>
 
+## The family
+
+One grammar, a renderer for each role:
+
+- [keifu](https://github.com/taisukey/keifu) — 2D in the browser, to read
+- [keifu-3d](https://github.com/taisukey/keifu-3d) — 3D, to look at
+- [keifu-tui](https://github.com/taisukey/keifu-tui) — the terminal, to check from a shell
+- [keifu-mcp](https://github.com/taisukey/keifu-mcp) — MCP, for agents to ask the lineage
+- [keifu-balloon](https://github.com/taisukey/keifu-balloon) — the expression layer, to play back
+- [keifu-quicklook](https://github.com/taisukey/keifu-quicklook) — Quick Look in Finder, to glance
+- [herdr-keifu](https://github.com/taisukey/herdr-keifu) — herdr plugin, session lineage in a pane ([marketplace](https://herdr.dev/tui/plugins/))
+- [ohgi](https://github.com/taisukey/ohgi) — sunburst / icicle views of the same trees
+- [holon](https://github.com/taisukey/holon) — tree exploration where every part can become the whole
+- chatmap — a skill that maps chat threads (this repo)
+- The grammar itself: [keifu grammar 1](https://taisukey.github.io/keifu/grammar.md) — the spec in words, with the JSON Schema and the conformance guide.
+- Converters: [the converter contract](https://taisukey.github.io/keifu/converters.md) — the promises every converter in the family keeps, and the pair fixture that checks them.
+
+
 ---
 
 Created by taisukey with Muse. Commits to this repository carry a `Co-authored-by: Muse` trailer — AI collaboration is disclosed upfront, on purpose.
