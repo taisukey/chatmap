@@ -30,6 +30,8 @@
 
 引用ドロワーの試作（架空データのみ）：[sample-quote-drawer](https://taisukey.github.io/chatmap/sample-quote-drawer.html)
 
+発話の横断検索の試作（架空データのみ）：[sample-meeting-search](https://taisukey.github.io/chatmap/sample-meeting-search.html)
+
 ![chatmap デモ — 日ごとに育っていく地図](docs/images/demo-ja.gif)
 
 ## 使い方2つ

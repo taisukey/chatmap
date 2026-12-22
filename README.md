@@ -30,6 +30,8 @@ A map of your Muse chats: each thread a node, each branch, handover or recurring
 
 Quote drawer prototype (fictional data only): [sample-quote-drawer](https://taisukey.github.io/chatmap/sample-quote-drawer.en.html)
 
+Cross-meeting utterance search prototype (fictional data only): [sample-meeting-search](https://taisukey.github.io/chatmap/sample-meeting-search.en.html)
+
 ![chatmap demo — the landscape grows day by day](docs/images/demo-en.gif)
 
 ## Two ways to use it
