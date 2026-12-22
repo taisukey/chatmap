@@ -1,0 +1,19 @@
+[
+  {"id":"conv-a","title":"架空の会話A","create_time":1767225600,"current_node":"shared-1",
+   "mapping":{
+     "root-a":{"id":"root-a","parent":null,"children":["shared-1"],"message":null},
+     "shared-1":{"id":"shared-1","parent":"root-a","children":[],
+       "message":{"id":"shared-1","author":{"role":"user"},"create_time":1767225660,
+                  "content":{"content_type":"text","parts":["共有される発話（A側）"]}}}
+   }},
+  {"id":"conv-b","title":"架空の会話B（分岐コピー）","create_time":1767312000,"current_node":"b-2",
+   "mapping":{
+     "root-b":{"id":"root-b","parent":null,"children":["shared-1"],"message":null},
+     "shared-1":{"id":"shared-1","parent":"root-b","children":["b-2"],
+       "message":{"id":"shared-1","author":{"role":"user"},"create_time":1767225660,
+                  "content":{"content_type":"text","parts":["共有される発話（B側）"]}}},
+     "b-2":{"id":"b-2","parent":"shared-1","children":[],
+       "message":{"id":"b-2","author":{"role":"assistant"},"create_time":1767312060,
+                  "content":{"content_type":"text","parts":["B側の続き"]}}}
+   }}
+]

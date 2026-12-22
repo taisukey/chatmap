@@ -1,0 +1,106 @@
+{
+  "meetings": [
+    {
+      "id": "claude-sample-001",
+      "title": "架空の旅程相談",
+      "service": "Claude",
+      "date": "2026-01-03"
+    },
+    {
+      "id": "claude-sample-002",
+      "title": "空の会話（架空）",
+      "service": "Claude",
+      "date": "2026-01-04"
+    }
+  ],
+  "dates": [
+    "2026-01-03",
+    "2026-01-04"
+  ],
+  "nodes": [
+    {
+      "id": "claude-sample-001",
+      "label": "架空の旅程相談",
+      "cluster": "claude",
+      "day": 0
+    },
+    {
+      "id": "claude-sample-002",
+      "label": "空の会話（架空）",
+      "cluster": "claude",
+      "day": 1
+    }
+  ],
+  "edges": [],
+  "events": [
+    {
+      "day": 0,
+      "mid": "claude-sample-001",
+      "uid": "m-001",
+      "who": "本人",
+      "time": "2026-01-03 09:01:00",
+      "text": "架空の旅程を相談したいです",
+      "quote": "架空の旅程を相談したいです",
+      "src": "Claude「架空の旅程相談」 2026-01-03 09:01:00"
+    },
+    {
+      "day": 0,
+      "mid": "claude-sample-001",
+      "uid": "m-002",
+      "who": "AI",
+      "time": "2026-01-03 09:02:00",
+      "text": "いいですよ。山と海、どちらが好きですか。",
+      "quote": "いいですよ。山と海、どちらが好きですか。",
+      "src": "Claude「架空の旅程相談」 2026-01-03 09:02:00",
+      "parent": "m-001"
+    },
+    {
+      "day": 0,
+      "mid": "claude-sample-001",
+      "uid": "m-003",
+      "who": "本人",
+      "time": "2026-01-03 09:03:00",
+      "text": "（旧版）山に行きたいです",
+      "quote": "（旧版）山に行きたいです",
+      "src": "Claude「架空の旅程相談」 2026-01-03 09:03:00",
+      "parent": "m-002",
+      "branch": true
+    },
+    {
+      "day": 0,
+      "mid": "claude-sample-001",
+      "uid": "m-004",
+      "who": "本人",
+      "time": "2026-01-03 09:04:00",
+      "text": "海に行きたいです",
+      "quote": "海に行きたいです",
+      "src": "Claude「架空の旅程相談」 2026-01-03 09:04:00",
+      "parent": "m-002"
+    },
+    {
+      "day": 0,
+      "mid": "claude-sample-001",
+      "uid": "m-005",
+      "who": "AI",
+      "time": "2026-01-03 09:05:00",
+      "text": "海なら架空の港町がおすすめです。",
+      "quote": "海なら架空の港町がおすすめです。",
+      "src": "Claude「架空の旅程相談」 2026-01-03 09:05:00",
+      "parent": "m-004",
+      "files": [
+        "架空メモ.txt"
+      ]
+    },
+    {
+      "day": 0,
+      "mid": "claude-sample-001",
+      "uid": "m-006",
+      "who": "本人",
+      "time": null,
+      "text": "それでお願いします",
+      "quote": "それでお願いします",
+      "src": "Claude「架空の旅程相談」",
+      "parent": "m-005"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "meetings": [
+    {
+      "id": "conv-a",
+      "title": "架空の会話A",
+      "service": "ChatGPT",
+      "date": "2026-01-01"
+    },
+    {
+      "id": "conv-b",
+      "title": "架空の会話B（分岐コピー）",
+      "service": "ChatGPT",
+      "date": "2026-01-02"
+    }
+  ],
+  "dates": [
+    "2026-01-01",
+    "2026-01-02"
+  ],
+  "nodes": [
+    {
+      "id": "conv-a",
+      "label": "架空の会話A",
+      "cluster": "chatgpt",
+      "day": 0
+    },
+    {
+      "id": "conv-b",
+      "label": "架空の会話B（分岐コピー）",
+      "cluster": "chatgpt",
+      "day": 1
+    }
+  ],
+  "edges": [],
+  "events": [
+    {
+      "day": 0,
+      "mid": "conv-a",
+      "uid": "conv-a:shared-1",
+      "who": "本人",
+      "time": "2026-01-01 00:01:00",
+      "text": "共有される発話（A側）",
+      "quote": "共有される発話（A側）",
+      "src": "ChatGPT「架空の会話A」 2026-01-01 00:01:00"
+    },
+    {
+      "day": 0,
+      "mid": "conv-b",
+      "uid": "conv-b:shared-1",
+      "who": "本人",
+      "time": "2026-01-01 00:01:00",
+      "text": "共有される発話（B側）",
+      "quote": "共有される発話（B側）",
+      "src": "ChatGPT「架空の会話B（分岐コピー）」 2026-01-01 00:01:00"
+    },
+    {
+      "day": 1,
+      "mid": "conv-b",
+      "uid": "b-2",
+      "who": "AI",
+      "time": "2026-01-02 00:01:00",
+      "text": "B側の続き",
+      "quote": "B側の続き",
+      "src": "ChatGPT「架空の会話B（分岐コピー）」 2026-01-02 00:01:00",
+      "parent": "conv-b:shared-1"
+    }
+  ]
+}
