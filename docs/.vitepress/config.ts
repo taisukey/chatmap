@@ -71,27 +71,27 @@ const sidebarEn = [
   {
     text: 'chatmap',
     items: [
-      { text: '入口 — one JSON in', link: '/' },
+      { text: 'Entrance — one JSON in', link: '/' },
       { text: 'Examples', link: '/examples/' },
       { text: 'keifu has moved', link: '/examples/keifu.html' }
     ]
   },
   {
-    text: '見本 — チャットの地図',
+    text: 'Samples — Chat map',
     items: [
       { text: 'Chat map (English)', link: '/examples/chat-en.html' },
       { text: 'v2 (English)', link: '/examples/chat-v2-en.html' }
     ]
   },
   {
-    text: '見本 — 部品表の地図',
+    text: 'Samples — Parts list',
     items: [
       { text: 'Parts list (English)', link: '/examples/bom-en.html' },
       { text: 'v2 (English)', link: '/examples/bom-v2-en.html' }
     ]
   },
   {
-    text: '見本 — 会議と引用',
+    text: 'Samples — Meetings and quotes',
     items: [
       { text: 'Cross-meeting search (English)', link: '/sample-meeting-search.en.html' },
       { text: 'Quote drawer (English)', link: '/sample-quote-drawer.en.html' }
@@ -175,14 +175,10 @@ export default defineConfig({
     search: { provider: 'local' },
     // Custom field: the language pair map built above, read by PairLink.
     langMap,
-    nav: [
-      { text: 'Home', link: 'https://taisukey.github.io/' },
-      { text: '入口', link: '/' },
-      { text: 'Examples', link: '/examples/' },
-      { text: '発話の横断検索', link: '/sample-meeting-search.html' },
-      { text: '引用ドロワー', link: '/sample-quote-drawer.html' },
-      { text: 'studiotico.com', link: 'https://studiotico.com' }
-    ],
+    // No static `nav` here: themeConfig.nav is one global array, so it
+    // cannot follow the page language. The top nav is rendered by the
+    // theme's LangNav component instead (labels and link targets per
+    // page language, reactive across SPA navigation).
     sidebar: sidebarByKey
   }
 })
