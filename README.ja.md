@@ -106,6 +106,8 @@ window.CM_DATA = {
 必要なのはスレッドごとに4つだけです。安定した id、題名、始まった日、
 どのスレッドから生まれたか、です。
 
+ChatGPT と Claude の書き出し向けの変換器は [`tools/chat-history/`](tools/chat-history/) に同梱しています。依存ゼロの Node.js スクリプトで、書き出しファイルを CM_DATA へ変換します。
+
 | 書き出し側 | CM_DATA 側 |
 |---|---|
 | 会話 id | `nodes[].id` |

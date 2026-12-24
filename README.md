@@ -106,6 +106,8 @@ any assistant. Whatever the export shape — ChatGPT's `conversations.json`,
 a Gemini takeout, a spreadsheet of thread titles — you only need four facts per
 thread: a stable id, a title, the day it started, and which thread it came from.
 
+Ready-made converters for the two largest exports ship in [`tools/chat-history/`](tools/chat-history/): dependency-free Node.js scripts that turn a ChatGPT `conversations.json` or a Claude export into CM_DATA.
+
 | In the export | In CM_DATA |
 |---|---|
 | conversation id | `nodes[].id` |
