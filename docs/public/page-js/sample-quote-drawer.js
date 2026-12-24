@@ -1,4 +1,3 @@
-try{var m=localStorage.getItem("keifu-mode");if(m!=="light"&&m!=="dark")m="system";document.documentElement.setAttribute("data-mode",m);}catch(e){document.documentElement.setAttribute("data-mode","system");}
 window.CM_DATA={"dates": ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08"], "nodes": [{"id": "main", "label": "Main chat", "cluster": "hub", "day": 0, "role": "全体の起点・司令塔"}, {"id": "research", "label": "調べものメモ", "cluster": "env", "day": 1, "role": "情報収集とリンク整理"}, {"id": "shopping", "label": "買いもの相談", "cluster": "ops", "day": 2, "role": "日用品の価格比較"}, {"id": "project", "label": "工作プロジェクト", "cluster": "mono", "day": 3, "role": "自作ガジェットの設計"}, {"id": "handover", "label": "工作（引き継ぎ先）", "cluster": "mono", "day": 4, "role": "工作プロジェクトの引き継ぎ先"}, {"id": "weekly", "label": "週次レポート", "cluster": "ops", "day": 5, "role": "定期配信の受け口"}, {"id": "old", "label": "旧実験チャット", "cluster": "env", "day": 6, "role": "終了した実験用チャット", "archived": true}, {"id": "travel", "label": "旅行プラン", "cluster": "ops", "day": 7, "role": "週末旅行の計画"}], "edges": [{"a": "main", "b": "research", "t": "branch", "day": 1, "note": "調べもの専用に分岐"}, {"a": "main", "b": "shopping", "t": "branch", "day": 2, "note": "価格比較の相談先に"}, {"a": "main", "b": "project", "t": "branch", "day": 3, "note": "工作の話題を専用化"}, {"a": "project", "b": "handover", "t": "hov", "day": 4, "note": "設計資料を引き継ぎ"}, {"a": "main", "b": "weekly", "t": "cron", "day": 5, "note": "毎週月曜に配信"}, {"a": "main", "b": "old", "t": "branch", "day": 6, "note": "実験用に分岐"}, {"a": "research", "b": "travel", "t": "rel", "day": 7, "note": "調べものが旅行計画に接続"}, {"a": "shopping", "b": "travel", "t": "rel", "day": 7, "note": "旅先の買いもの相談"}], "events": [{"day": 0, "text": "Main chat から始まる", "node": "main"}, {"day": 1, "text": "調べものメモが分岐", "node": "research", "quote": "調べものは、まず棚を分けてから集めよう。後で地図にできる形で残すのが大事だと思うんですよ。", "src": "Zoom 会議「週次メモ」 2026-01-02 10:04:12", "who": "わたし", "context": [{"who": "相手", "time": "10:03:41", "text": "リンクが増えてきましたね。どこへ置きましょうか。", "hit": false}, {"who": "わたし", "time": "10:04:12", "text": "調べものは、まず棚を分けてから集めよう。後で地図にできる形で残すのが大事だと思うんですよ。", "hit": true}, {"who": "相手", "time": "10:04:40", "text": "棚を分ける、ですね。まず3つに分けます。", "hit": false}]}, {"day": 2, "text": "買いもの相談が分岐", "node": "shopping"}, {"day": 3, "text": "工作プロジェクトが分岐", "node": "project", "quote": "工作プロジェクト、部品表が芯ですね。図面より先に、部品同士のつながりを決めましょう。", "src": "Google Meet「工作キックオフ」 2026-01-04 14:31:45", "who": "わたし", "context": [{"who": "相手", "time": "14:31:02", "text": "図面から描き始めましょうか。", "hit": false}, {"who": "わたし", "time": "14:31:45", "text": "工作プロジェクト、部品表が芯ですね。図面より先に、部品同士のつながりを決めましょう。", "hit": true}, {"who": "相手", "time": "14:32:10", "text": "部品表からですね。モーターと電池から並べます。", "hit": false}]}, {"day": 4, "text": "工作の資料を引き継ぎ", "node": "handover"}, {"day": 5, "text": "週次レポートの定期配信が始まる", "node": "weekly", "quote": "週次レポートは自動で届く形にしたい。探しに行くんじゃなくて、向こうから来る感じで。", "src": "Zoom 会議「運用相談」 2026-01-06 09:15:03", "who": "わたし", "context": [{"who": "相手", "time": "09:14:20", "text": "レポート、毎週見に行くのが面倒でして。", "hit": false}, {"who": "わたし", "time": "09:15:03", "text": "週次レポートは自動で届く形にしたい。探しに行くんじゃなくて、向こうから来る感じで。", "hit": true}, {"who": "相手", "time": "09:15:31", "text": "月曜の朝に届く形にしましょう。", "hit": false}]}, {"day": 6, "text": "旧実験チャットが分岐（のちにアーカイブ）", "node": "old"}, {"day": 7, "text": "旅行プランが始まる", "node": "travel", "quote": "旅行プラン、まず日付を決めて、そこから逆算で宿と移動を並べましょうか。", "src": "Google Meet「旅行プラン」 2026-01-08 20:42:37", "who": "わたし", "context": [{"who": "相手", "time": "20:41:55", "text": "行きたい所が多すぎて決まりません。", "hit": false}, {"who": "わたし", "time": "20:42:37", "text": "旅行プラン、まず日付を決めて、そこから逆算で宿と移動を並べましょうか。", "hit": true}, {"who": "相手", "time": "20:43:05", "text": "日付から逆算、いいですね。", "hit": false}]}]};
 (function(){
 var DATA=window.CM_DATA;
@@ -531,22 +530,4 @@ function updateHits(){
   })(quotes[i]);}
 }
 input.addEventListener("input",updateHits);
-})();
-(function () {
-  var KEY = "keifu-mode", ORDER = ["system", "light", "dark"];
-  var btn = document.getElementById("modeBtn");
-  if (!btn) return;
-  function apply(m) {
-    document.documentElement.setAttribute("data-mode", m);
-    btn.textContent = "mode: " + m;
-  }
-  var cur = "system";
-  try { cur = localStorage.getItem(KEY) || "system"; } catch (e) {}
-  if (ORDER.indexOf(cur) < 0) cur = "system";
-  apply(cur);
-  btn.addEventListener("click", function () {
-    cur = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
-    try { localStorage.setItem(KEY, cur); } catch (e) {}
-    apply(cur);
-  });
 })();
