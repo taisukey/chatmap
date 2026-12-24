@@ -24,20 +24,16 @@ lang: en
           <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span><span class="typed" aria-hidden="true"> makes small things better.</span></span></div>
 <p class="muted" style="margin-top:14px">An open-source tool from <a href="https://studiotico.com/">studiotico.com</a></p>
 <h1># Examples</h1>
-<p>Each example is the stock template with only its data swapped.
-作例はどれも、テンプレートそのままにデータだけ差し替えたものです。</p>
+<p>Each example is the stock template with only its data swapped.</p>
 <p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
 <h2>## Start here — current template (v2.3)</h2>
 <div class="card"><b><a href="chat-en.html">Chat map — sample (EN)</a></b><span>8 chats / 4 clusters. Graph, cards and tree; timeline playback, search, tone cycle.</span></div>
-<div class="card"><b><a href="chat-ja.html">Chat map — sample (JA)</a></b><span>同じサンプルの日本語版。8件のチャット／4クラスタ。</span></div>
 <div class="card"><b><a href="bom-en.html">Bill of materials — sample (EN)</a></b><span>The same viewer reading a parts tree instead of chats: project → ENG-000 → PST-201 → circlip, with quantities on the edges (x2) and where-used in the details. Modelled on the live BOM view in Partline.</span></div>
-<div class="card"><b><a href="bom-ja.html">部品表 — サンプル (JA)</a></b><span>同じビューアで部品表を読む作例。案件 → ENG-000 → PST-201 → サークリップ、辺に数量（×2）、詳細に使われる場所。Partline の実 BOM 表示が手本。</span></div>
 <div class="card"><b><a href="keifu.html">keifu — moved to its own home</a></b><span>The viewer, cut out of chatmap into one standalone file, now lives in its own repository (taisukey/keifu) with its own demo and editor. This link is the signpost page. chatmap から切り出した単体部品は独立リポジトリへ移転済み（案内ページへ）。</span></div>
 <h2>## Older templates</h2>
-<p>The same datasets on the older template generations — every generation carries the same zoom kit and pointer bridge. 旧世代テンプレートで同じデータを読む作例（ズームと橋渡しは全世代共通）。</p>
-<div class="card"><b><a href="chat-v2-en.html">Chat map — v2 template (EN)</a> · <a href="chat-v2-ja.html">(JA)</a></b><span>The v2 template: graph and cards, timeline playback. v2 テンプレート版。</span></div>
-<div class="card"><b><a href="bom-v2-en.html">Bill of materials — v2 template (EN)</a> · <a href="bom-v2-ja.html">(JA)</a></b><span>The parts tree on the v2 template. 部品表の v2 版。</span></div>
-<div class="card"><b><a href="chat-v1-ja.html">Chat map — v1 template (JA)</a> · <a href="bom-v1-ja.html">部品表 — v1 (JA)</a></b><span>The original compact template; its UI is Japanese-native, so the v1 examples are JA only. 初代の小型テンプレート（UI が日本語のため作例も日本語のみ）。</span></div>
+<p>The same datasets on the older template generations — every generation carries the same zoom kit and pointer bridge.</p>
+<div class="card"><b><a href="chat-v2-en.html">Chat map — v2 template (EN)</a></b><span>The v2 template: graph and cards, timeline playback.</span></div>
+<div class="card"><b><a href="bom-v2-en.html">Bill of materials — v2 template (EN)</a></b><span>The parts tree on the v2 template.</span></div>
 <p><a href="../">← Back to top</a></p>
 </div>
 </div>
