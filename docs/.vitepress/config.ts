@@ -1,4 +1,7 @@
 import { defineConfig } from 'vitepress'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 // chatmap Pages, built with VitePress (migration branch).
 // Language scheme: filename pairs, no locale routing —
@@ -6,6 +9,138 @@ import { defineConfig } from 'vitepress'
 // sample-meeting-search.en.md -> sample-meeting-search.en.html (EN),
 // examples/chat-ja.md -> examples/chat-ja.html,
 // so every URL stays exactly as it was before the migration.
+
+const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+// --- language pair map ---------------------------------------------------
+// A page's language is taken from its own frontmatter `lang` (the same
+// value the footer note already switches on), never guessed from the
+// filename alone: chatmap mixes three naming shapes — "-ja"/"-en"
+// suffixes in examples/, ".en" suffixes at the root, and unpaired bare
+// pages (the entrance group is English only). The stem folds each pair
+// into one entry: values are source paths. PairLink reads this map to
+// offer only the languages a page exists in.
+const EXCLUDED_DIRS = new Set(['public', '.vitepress', 'node_modules'])
+
+function scanMarkdown(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    if (EXCLUDED_DIRS.has(name)) continue
+    const full = join(dir, name)
+    if (statSync(full).isDirectory()) scanMarkdown(full, out)
+    else if (name.endsWith('.md'))
+      out.push(relative(srcDir, full).split('\\').join('/'))
+  }
+  return out
+}
+
+type Lang = 'en' | 'ja'
+type LangMap = Record<string, { en?: string; ja?: string }>
+
+const stemOf = (rel: string) =>
+  rel
+    .replace(/-(ja|en)\.md$/, '')
+    .replace(/\.(ja|en)\.md$/, '')
+    .replace(/\.md$/, '')
+
+function pageLang(rel: string): Lang {
+  const head = readFileSync(join(srcDir, rel), 'utf8').slice(0, 600)
+  const fm = head.match(/^---\r?\n[\s\S]*?^lang:\s*(en|ja)\s*$/m)
+  if (fm) return fm[1] as Lang
+  const suffix = rel.match(/[.-](ja|en)\.md$/)
+  if (suffix) return suffix[1] as Lang
+  return 'en'
+}
+
+const langMap: LangMap = {}
+for (const rel of scanMarkdown(srcDir)) {
+  const lang = pageLang(rel)
+  ;(langMap[stemOf(rel)] ??= {})[lang] = rel
+}
+
+// --- per-language sidebars -----------------------------------------------
+// The same sections and items as the old single sidebar, split by
+// language: a page lists only pages of its own language. The first
+// section's pages (entrance, examples index, the keifu pointer) exist
+// in English only, so the Japanese sidebar starts at the samples.
+// VitePress resolves the multi-sidebar object by '/'-segment count and,
+// among keys of equal length, in config order (first prefix match
+// wins), so keys are emitted longest-first within each segment group.
+const sidebarEn = [
+  {
+    text: 'chatmap',
+    items: [
+      { text: '入口 — one JSON in', link: '/' },
+      { text: 'Examples 一覧', link: '/examples/' },
+      { text: 'keifu has moved', link: '/examples/keifu.html' }
+    ]
+  },
+  {
+    text: '見本 — チャットの地図',
+    items: [
+      { text: 'Chat map (English)', link: '/examples/chat-en.html' },
+      { text: 'v2 (English)', link: '/examples/chat-v2-en.html' }
+    ]
+  },
+  {
+    text: '見本 — 部品表の地図',
+    items: [
+      { text: 'Parts list (English)', link: '/examples/bom-en.html' },
+      { text: 'v2 (English)', link: '/examples/bom-v2-en.html' }
+    ]
+  },
+  {
+    text: '見本 — 会議と引用',
+    items: [
+      { text: 'Cross-meeting search (English)', link: '/sample-meeting-search.en.html' },
+      { text: 'Quote drawer (English)', link: '/sample-quote-drawer.en.html' }
+    ]
+  }
+]
+const sidebarJa = [
+  {
+    text: '見本 — チャットの地図',
+    items: [
+      { text: 'チャット地図（日本語）', link: '/examples/chat-ja.html' },
+      { text: 'v2（日本語）', link: '/examples/chat-v2-ja.html' },
+      { text: 'v1（日本語）', link: '/examples/chat-v1-ja.html' }
+    ]
+  },
+  {
+    text: '見本 — 部品表の地図',
+    items: [
+      { text: '部品表（日本語）', link: '/examples/bom-ja.html' },
+      { text: 'v2（日本語）', link: '/examples/bom-v2-ja.html' },
+      { text: 'v1（日本語）', link: '/examples/bom-v1-ja.html' }
+    ]
+  },
+  {
+    text: '見本 — 会議と引用',
+    items: [
+      { text: '発話の横断検索', link: '/sample-meeting-search.html' },
+      { text: '引用ドロワー', link: '/sample-quote-drawer.html' }
+    ]
+  }
+]
+
+const sidebarByKey: Record<string, typeof sidebarEn> = {}
+{
+  const entries: [string, typeof sidebarEn][] = []
+  for (const langs of Object.values(langMap)) {
+    if (langs.en) entries.push(['/' + langs.en.replace(/\.md$/, ''), sidebarEn])
+    if (langs.ja) entries.push(['/' + langs.ja.replace(/\.md$/, ''), sidebarJa])
+  }
+  // The entrance routes ('/' and '/examples/') are index pages, which
+  // no stem key prefix-matches; both are English, so they take the
+  // English sidebar. They sort last (fewest segments).
+  entries.push(['/', sidebarEn])
+  entries.push(['/examples/', sidebarEn])
+  entries.sort((a, b) => {
+    const seg = b[0].split('/').length - a[0].split('/').length
+    return seg !== 0 ? seg : b[0].length - a[0].length
+  })
+  for (const [key, sidebar] of entries) sidebarByKey[key] = sidebar
+}
+
 export default defineConfig({
   base: '/chatmap/',
   lang: 'ja',
@@ -32,6 +167,8 @@ export default defineConfig({
   themeConfig: {
     logo: '/favicon.svg',
     search: { provider: 'local' },
+    // Custom field: the language pair map built above, read by PairLink.
+    langMap,
     nav: [
       { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: '入口', link: '/' },
@@ -40,44 +177,6 @@ export default defineConfig({
       { text: '引用ドロワー', link: '/sample-quote-drawer.html' },
       { text: 'studiotico.com', link: 'https://studiotico.com' }
     ],
-    sidebar: [
-      {
-        text: 'chatmap',
-        items: [
-          { text: '入口 — one JSON in', link: '/' },
-          { text: 'Examples 一覧', link: '/examples/' },
-          { text: 'keifu has moved', link: '/examples/keifu.html' }
-        ]
-      },
-      {
-        text: '見本 — チャットの地図',
-        items: [
-          { text: 'チャット地図（日本語）', link: '/examples/chat-ja.html' },
-          { text: 'Chat map (English)', link: '/examples/chat-en.html' },
-          { text: 'v2（日本語）', link: '/examples/chat-v2-ja.html' },
-          { text: 'v2 (English)', link: '/examples/chat-v2-en.html' },
-          { text: 'v1（日本語）', link: '/examples/chat-v1-ja.html' }
-        ]
-      },
-      {
-        text: '見本 — 部品表の地図',
-        items: [
-          { text: '部品表（日本語）', link: '/examples/bom-ja.html' },
-          { text: 'Parts list (English)', link: '/examples/bom-en.html' },
-          { text: 'v2（日本語）', link: '/examples/bom-v2-ja.html' },
-          { text: 'v2 (English)', link: '/examples/bom-v2-en.html' },
-          { text: 'v1（日本語）', link: '/examples/bom-v1-ja.html' }
-        ]
-      },
-      {
-        text: '見本 — 会議と引用',
-        items: [
-          { text: '発話の横断検索', link: '/sample-meeting-search.html' },
-          { text: 'Cross-meeting search (English)', link: '/sample-meeting-search.en.html' },
-          { text: '引用ドロワー', link: '/sample-quote-drawer.html' },
-          { text: 'Quote drawer (English)', link: '/sample-quote-drawer.en.html' }
-        ]
-      }
-    ]
+    sidebar: sidebarByKey
   }
 })
