@@ -40,6 +40,7 @@ DATA.events.forEach(function(ev){
 });
 var input=document.getElementById("cm3Query"),hitsEl=document.getElementById("cm3Hits"),countEl=document.getElementById("cm3Count");
 var guideEl=document.getElementById("cm3Guide");
+var modeEl=document.getElementById("cm3Mode");
 var rowByUid={};
 var hlBtn=null,litUid=null,pinUid=null;
 function lightRow(uid){
@@ -51,6 +52,7 @@ function lightRow(uid){
 var sortMode="sim";
 var lastScored=[];
 var hasQuery=false;
+var curVec=false;
 var gate=0.5;
 var blend=100;
 var tFrom=0,tTo=DATA.meetings.length-1;
@@ -82,9 +84,10 @@ function render(){
     if(s.comp>=gate||s.kw)list.push(s);}
   if(sortMode==="sim"){list.sort(function(a,b){return b.comp-a.comp;});}
   else{list.sort(function(a,b){if(a.date!==b.date)return a.date<b.date?1:-1;return a.row.time<b.row.time?1:-1;});}
-  if(!hasQuery){countEl.textContent="";guideEl.textContent="";}
+  if(!hasQuery){countEl.textContent="";guideEl.textContent="";modeEl.textContent="";}
   else if(list.length){countEl.textContent="ヒット "+list.length+" 件（"+(pool<utts.length?("対象 "+pool+" 発話／"):"")+"全 "+utts.length+" 発話から）";guideEl.textContent="";}
   else{countEl.textContent="ヒット 0 件でした";guideEl.textContent=guideText(pool);}
+modeEl.textContent=hasQuery?((curVec&&blend>0)?"この言葉は実ベクトルがあるため、意味で探しています":"この言葉の実ベクトルはないため、文字の一致だけで探しています"):"";
   gateLabel.textContent="門 "+gate.toFixed(2)+(hasQuery?(" → 残る "+list.length+"件 ／ 外れる "+(pool-list.length)+"件"):"");
   list.forEach(function(h){
     var b=document.createElement("button");b.type="button";
@@ -125,8 +128,9 @@ function update(){
   var q=input.value.replace(/^\s+|\s+$/g,"");
   lastScored=[];
   hasQuery=!!q;
-  if(!q){renderSpeakers();render();drawBand();return;}
+  if(!q){curVec=false;renderSpeakers();render();drawBand();return;}
   var qv=window.CM_EMBED.embedQuery(q);
+  curVec=false;for(var vi=0;vi<qv.length;vi++){if(qv[vi]!==0){curVec=true;break;}}
   utts.forEach(function(u){
     var vec=window.CM_EMBED_INDEX[u.row.uid];
     var score=vec?window.CM_EMBED.cosine(qv,vec):0;
