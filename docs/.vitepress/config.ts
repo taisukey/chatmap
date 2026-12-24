@@ -149,7 +149,7 @@ const sidebarByKey: Record<string, typeof sidebarEn> = {}
 
 export default defineConfig({
   base: '/chatmap/',
-  lang: 'ja',
+  lang: 'en',
   // Each page's <html lang> follows the page's own language, taken from
   // the same frontmatter `lang` the pair map above is built from, so an
   // English page no longer serves lang="ja" (and vice versa).

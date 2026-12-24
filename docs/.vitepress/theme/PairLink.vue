@@ -8,8 +8,8 @@ const { page, theme } = useData()
 // URLs unchanged). Which languages the current page exists in comes
 // from theme.langMap, which config.ts builds from the actual source
 // files and their frontmatter — only languages whose file is really
-// there are offered, so a page with no pair (e.g. the v1 samples,
-// Japanese only) shows its own language alone instead of a dead link.
+// there are offered. A page with no pair shows no switcher at all:
+// a lone current-language label is not a switcher.
 type LangMap = Record<string, { en?: string; ja?: string }>
 const LABELS = { en: 'English', ja: '日本語' } as const
 
@@ -19,8 +19,9 @@ const entries = computed(() => {
   for (const langs of Object.values(map)) {
     for (const lang of ['en', 'ja'] as const) {
       if (langs[lang] === rel) {
-        return (['en', 'ja'] as const)
-          .filter((l) => langs[l])
+        const present = (['en', 'ja'] as const).filter((l) => langs[l])
+        if (present.length < 2) return []
+        return present
           .map((l) => ({
             lang: l,
             label: LABELS[l],
