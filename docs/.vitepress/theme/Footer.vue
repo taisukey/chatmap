@@ -10,7 +10,7 @@ const { frontmatter } = useData()
 const note = computed(() =>
   frontmatter.value.lang === 'en'
     ? 'Visits are counted without cookies or personal data.'
-    : '訪問は、クッキーも個人情報も使わずに数えています。'
+    : '訪問者数は、クッキーも個人情報も使わずに数えています。'
 )
 </script>
 
