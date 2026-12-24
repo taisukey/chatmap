@@ -28,3 +28,15 @@
 /* language switcher at the top of the sidebar */
 .side-lang{ padding:0 0 6px; }
 .side-lang .pair-link{ margin:0; }
+
+/* per-language top nav (LangNav): the slot sits before the search box,
+   so flex order restores the old bar order (search, nav, appearance)
+   and the divider the built-in menu used to draw before appearance. */
+.VPNavBar .content-body .search{ order:1; }
+.VPNavBar .content-body .lang-nav{ order:2; }
+.VPNavBar .content-body .appearance{ order:3; }
+.VPNavBar .content-body .extra{ order:4; }
+.VPNavBar .content-body .hamburger{ order:5; }
+@media (min-width: 768px){
+  .VPNavBar .appearance::before{ margin-right:16px; margin-left:8px; width:1px; height:24px; background-color:var(--vp-c-divider); content:""; }
+}
