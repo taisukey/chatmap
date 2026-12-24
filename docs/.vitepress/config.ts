@@ -59,9 +59,11 @@ for (const rel of scanMarkdown(srcDir)) {
 
 // --- per-language sidebars -----------------------------------------------
 // The same sections and items as the old single sidebar, split by
-// language: a page lists only pages of its own language. The first
-// section's pages (entrance, examples index, the keifu pointer) exist
-// in English only, so the Japanese sidebar starts at the samples.
+// language: a page lists only pages of its own language. The entrance
+// and the keifu pointer exist in English only; the examples index has
+// both languages (examples/index.md and examples/index-ja.md fold into
+// one stem in the pair map), so the Japanese sidebar's first section
+// holds only that item.
 // VitePress resolves the multi-sidebar object by '/'-segment count and,
 // among keys of equal length, in config order (first prefix match
 // wins), so keys are emitted longest-first within each segment group.
@@ -70,7 +72,7 @@ const sidebarEn = [
     text: 'chatmap',
     items: [
       { text: '入口 — one JSON in', link: '/' },
-      { text: 'Examples 一覧', link: '/examples/' },
+      { text: 'Examples', link: '/examples/' },
       { text: 'keifu has moved', link: '/examples/keifu.html' }
     ]
   },
@@ -97,6 +99,10 @@ const sidebarEn = [
   }
 ]
 const sidebarJa = [
+  {
+    text: 'chatmap',
+    items: [{ text: '作例一覧', link: '/examples/index-ja.html' }]
+  },
   {
     text: '見本 — チャットの地図',
     items: [
