@@ -22,8 +22,8 @@ lang: en
 <h1># keifu has moved</h1>
 <p>The standalone viewer that used to be demonstrated on this page now lives in its own home. This page is kept as a signpost, because the old demo address was published (it was the homepage of an early npm release).</p>
 <p><button class="btn" type="button" id="modeBtn">mode: system</button></p>
-<div class="card"><b><a href="https://taisukey.github.io/keifu/demo.html">Live demo</a></b><span>The full API console — layouts, themes, imports (Mermaid / DOT / timeline text) and exports, on keifu's own site.</span></div>
-<div class="card"><b><a href="https://taisukey.github.io/keifu/edit.html">Editor</a></b><span>Write text, get a graph: the text-editing tool page, with JSON / DOT export and share links.</span></div>
+<div class="card"><b><a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">Live demo</a></b><span>The full API console — layouts, themes, imports (Mermaid / DOT / timeline text) and exports, on keifu's own site.</span></div>
+<div class="card"><b><a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a></b><span>Write text, get a graph: the text-editing tool page, with JSON / DOT export and share links.</span></div>
 <div class="card"><b><a href="https://github.com/taisukey/keifu">GitHub — taisukey/keifu</a></b><span>The library itself: one zero-dependency file, its changelog and its accessibility statement.</span></div>
 <div class="card"><b><a href="https://www.npmjs.com/package/@taisukey/keifu">npm — @taisukey/keifu</a></b><span>npm install @taisukey/keifu</span></div>
 <p class="muted">keifu was extracted from chat-map on 2026-11-26 and moved into the standalone repository on 2026-11-27. chat-map still renders its maps with it.</p>
