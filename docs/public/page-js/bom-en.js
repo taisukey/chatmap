@@ -7,7 +7,7 @@ var MONO={hub:"#232327",env:"#55565e",mono:"#8a8b91",ops:"#a7a7ad"};
 var CUR=COLORS;
 window.CM_applyTone=function(tone){CUR=(tone==="mono")?MONO:COLORS;NODES.forEach(function(n){if(n.cel)n.cel.setAttribute("fill",CUR[n.cluster]||"#888");});};
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-var TNAME={branch:"分岐",hov:"引継ぎ",cron:"定期配信",rel:"関連"};
+var TNAME={branch:"Branch",hov:"Handover",cron:"Recurring",rel:"Related"};
 var NS="http://www.w3.org/2000/svg";
 var svg=document.getElementById("cg2Svg"),gE=document.getElementById("cg2Edges"),gN=document.getElementById("cg2Nodes"),gH=document.getElementById("cg2Halo");
 var W=720,H=470,byId={},deg={};
@@ -138,7 +138,7 @@ function select(n){NODES.forEach(function(x){remCls(x.el,"sel");remCls(x.el,"dim
  var items="";
  EDGES.forEach(function(e){var other=null,dir="";if(e.a===n.id){other=byId[e.b];dir=e.t==="rel"?"―":"→";}else if(e.b===n.id){other=byId[e.a];dir=e.t==="rel"?"―":"←";}
   if(other)items+="<li>"+esc(other.label)+" "+dir+" "+TNAME[e.t]+"（"+DATES[e.day]+"）"+(e.note?"："+esc(e.note):"")+"</li>";});
- detail.style.display="";detail.innerHTML="<h4>"+esc(n.label)+(n.archived?'<span class="cg2-tag">アーカイブ済み</span>':"")+'</h4><p class="role">'+esc(n.role)+'</p><p class="role">誕生日：'+DATES[n.day]+"</p>"+(items?"<ul>"+items+"</ul>":"");}
+ detail.style.display="";detail.innerHTML="<h4>"+esc(n.label)+(n.archived?'<span class="cg2-tag">Archived</span>':"")+'</h4><p class="role">'+esc(n.role)+'</p><p class="role">Born: '+DATES[n.day]+"</p>"+(items?"<ul>"+items+"</ul>":"");}
 window.CM_updateNew=function(seenDay,tone){
  var arrivals=NODES.filter(function(n){
   if(n.day<=seenDay){
@@ -168,10 +168,10 @@ setDay(LAST,false);
 (function(){
 var DATA=window.CM_DATA;
 var DATES=DATA.dates,NODES=DATA.nodes,EDGES=DATA.edges,EVENTS=DATA.events;
-var CL=[["hub","起点","#d97706"],["env","端末・環境","#3b82f6"],["mono","ものづくり","#ef4444"],["ops","運用・生活","#10b981"]];
-var TNAME={branch:"分岐",hov:"引継ぎ",cron:"定期配信",rel:"関連"};
+var CL=[["hub","Origin","#d97706"],["env","Devices","#3b82f6"],["mono","Making","#ef4444"],["ops","Ops and life","#10b981"]];
+var TNAME={branch:"Branch",hov:"Handover",cron:"Recurring",rel:"Related"};
 var byId={};NODES.forEach(function(n){byId[n.id]=n;});
-document.getElementById("cmcN").textContent="チャット "+NODES.length+" 件";
+document.getElementById("cmcN").textContent="Chat "+NODES.length+"  items";
 document.getElementById("cmcR").textContent=DATES[0]+" 〜 "+DATES[DATES.length-1];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 var secs=document.getElementById("cmcSecs");
@@ -181,7 +181,7 @@ CL.forEach(function(c){
   if(!list.length)return;
   var sec=document.createElement("div");sec.className="cmc-sec";
   var h=document.createElement("h3");
-  h.innerHTML='<span class="cmc-chip" style="background:'+c[2]+'"></span>'+c[1]+'<span class="cnt" data-total="'+list.length+'" data-arch="'+list.filter(function(n){return n.archived;}).length+'">'+list.length+' 件</span>';
+  h.innerHTML='<span class="cmc-chip" style="background:'+c[2]+'"></span>'+c[1]+'<span class="cnt" data-total="'+list.length+'" data-arch="'+list.filter(function(n){return n.archived;}).length+'">'+list.length+'  items</span>';
   sec.appendChild(h);
   var grid=document.createElement("div");grid.className="cmc-grid";
   list.forEach(function(n){
@@ -195,7 +195,7 @@ CL.forEach(function(c){
       else if(e.b===n.id){other=byId[e.a];dir=e.t==="rel"?"―":"←";}
       if(other)rels+='<li><span class="cmc-et '+e.t+'">'+TNAME[e.t]+"</span>"+dir+' <span class="who">'+esc(other.label)+"</span>（"+DATES[e.day]+"）"+(e.note?"："+esc(e.note):"")+"</li>";
     });
-    card.innerHTML="<h4>"+esc(n.label)+'</h4><p class="cmc-role">'+esc(n.role)+'</p><div class="cmc-meta"><span class="cmc-tag">'+DATES[n.day]+"〜</span>"+(n.archived?'<span class="cmc-tag">アーカイブ済み</span>':"")+"</div>"+(rels?'<ul class="cmc-rels">'+rels+"</ul>":"");
+    card.innerHTML="<h4>"+esc(n.label)+'</h4><p class="cmc-role">'+esc(n.role)+'</p><div class="cmc-meta"><span class="cmc-tag">'+DATES[n.day]+"〜</span>"+(n.archived?'<span class="cmc-tag">Archived</span>':"")+"</div>"+(rels?'<ul class="cmc-rels">'+rels+"</ul>":"");
     grid.appendChild(card);
   });
   sec.appendChild(grid);secs.appendChild(sec);
@@ -223,19 +223,19 @@ EVENTS.forEach(function(ev){
 (function(){
 var DATA=window.CM_DATA;
 var DATES=DATA.dates,NODES=DATA.nodes,EDGES=DATA.edges;
-var CL=[["hub","起点"],["env","端末・環境"],["mono","ものづくり"],["ops","運用・生活"]];
-var TNAME={branch:"分岐",hov:"引継ぎ",cron:"定期配信",rel:"関連"};
+var CL=[["hub","Origin"],["env","Devices"],["mono","Making"],["ops","Ops and life"]];
+var TNAME={branch:"Branch",hov:"Handover",cron:"Recurring",rel:"Related"};
 var byId={};NODES.forEach(function(n){byId[n.id]=n;});
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 var tree=document.getElementById("cmtTree"),detail=document.getElementById("cmtDetail");
-document.getElementById("cmtCount").textContent="チャット "+NODES.length+" 件／クラスタ "+CL.length;
+document.getElementById("cmtCount").textContent="Chat "+NODES.length+"  items / clusters  "+CL.length;
 var folders=[],rowsById=new Map();
 CL.forEach(function(c,ci){
   var list=NODES.filter(function(n){return n.cluster===c[0];}).sort(function(a,b){return a.day-b.day;});
   if(!list.length)return;
   var det=document.createElement("details");det.className="cmt-folder";det.open=(ci===0);
   var sum=document.createElement("summary");
-  sum.innerHTML=(ci<CL.length-1?"├── ":"└── ")+c[0]+"/ "+esc(c[1])+'<span class="cnt" data-total="'+list.length+'" data-arch="'+list.filter(function(n){return n.archived;}).length+'">'+list.length+" 件</span>";
+  sum.innerHTML=(ci<CL.length-1?"├── ":"└── ")+c[0]+"/ "+esc(c[1])+'<span class="cnt" data-total="'+list.length+'" data-arch="'+list.filter(function(n){return n.archived;}).length+'">'+list.length+"  items</span>";
   det.appendChild(sum);
   var box=document.createElement("div");box.className="cmt-nodes";
   list.forEach(function(n,i){
@@ -248,7 +248,7 @@ CL.forEach(function(c,ci){
       EDGES.forEach(function(e){var other=null,dir="";if(e.a===n.id){other=byId[e.b];dir=e.t==="rel"?"―":"→";}else if(e.b===n.id){other=byId[e.a];dir=e.t==="rel"?"―":"←";}
         if(other)items+="<li>"+esc(other.label)+" "+dir+" "+TNAME[e.t]+"（"+DATES[e.day]+"）"+(e.note?"："+esc(e.note):"")+"</li>";});
       detail.style.display="";
-      detail.innerHTML="<h4>"+esc(n.label)+(n.archived?'<span class="cg2-tag">アーカイブ済み</span>':"")+'</h4><p class="role">'+esc(n.role)+'</p><p class="role">誕生日：'+DATES[n.day]+"</p>"+(items?"<ul>"+items+"</ul>":"");
+      detail.innerHTML="<h4>"+esc(n.label)+(n.archived?'<span class="cg2-tag">Archived</span>':"")+'</h4><p class="role">'+esc(n.role)+'</p><p class="role">Born: '+DATES[n.day]+"</p>"+(items?"<ul>"+items+"</ul>":"");
     });
     rowsById.set(n.id,b);
     box.appendChild(b);
@@ -278,7 +278,7 @@ var bG=document.getElementById("cmxVGraph"),bC=document.getElementById("cmxVCard
 var toneBtn=document.getElementById("cmxToneBtn");
 var toneIcons=toneBtn.querySelectorAll("[data-tone]");
 var toneOrder=["std","dark","mono"];
-var toneLabels={std:"標準",dark:"ダーク",mono:"mono"};
+var toneLabels={std:"standard",dark:"dark",mono:"mono"};
 var tctl=[document.getElementById("cg2Play"),document.getElementById("cg2Slider"),document.getElementById("cg2Date")];
 var data=window.CM_DATA, LAST=data.dates.length-1;
 var nodesById=new Map(data.nodes.map(function(n){return [n.id,n];}));
@@ -310,12 +310,12 @@ function syncCounts(){
   var showArch=aC.checked;
   var vis=data.nodes.filter(function(n){return showArch||!n.archived;}).length;
   if(st.view!=="graph")document.getElementById("cg2Count").textContent=vis;
-  var cmcN=document.getElementById("cmcN");if(cmcN)cmcN.textContent="チャット "+vis+" 件";
+  var cmcN=document.getElementById("cmcN");if(cmcN)cmcN.textContent="Chat "+vis+"  items";
   var cmtCount=document.getElementById("cmtCount");
-  if(cmtCount){var clus={};data.nodes.forEach(function(n){if(showArch||!n.archived)clus[n.cluster]=1;});cmtCount.textContent="チャット "+vis+" 件／クラスタ "+Object.keys(clus).length;}
+  if(cmtCount){var clus={};data.nodes.forEach(function(n){if(showArch||!n.archived)clus[n.cluster]=1;});cmtCount.textContent="Chat "+vis+"  items / clusters  "+Object.keys(clus).length;}
   [].forEach.call(document.querySelectorAll(".cmc-sec h3 .cnt,.cmt-folder>summary .cnt"),function(el){
     var total=Number(el.getAttribute("data-total")),arch=Number(el.getAttribute("data-arch"));
-    el.textContent=(!showArch&&arch)?(total-arch)+" / "+total+" 件":total+" 件";
+    el.textContent=(!showArch&&arch)?(total-arch)+" / "+total+"  items":total+"  items";
   });
 }
 function syncDateLabel(){
@@ -325,7 +325,7 @@ function syncDateLabel(){
     if(dateEl.dataset.saved){dateEl.textContent=dateEl.dataset.saved;delete dateEl.dataset.saved;}
   }else{
     if(!dateEl.dataset.saved)dateEl.dataset.saved=dateEl.textContent;
-    dateEl.textContent="全期間";
+    dateEl.textContent="All dates";
     dateEl.classList.add("cmx-all");
   }
 }
@@ -341,11 +341,11 @@ function apply(){
   [].forEach.call(toneIcons,function(icon){
     icon.style.display=icon.getAttribute("data-tone")===st.tone?"block":"none";
   });
-  toneBtn.setAttribute("aria-label","色調："+toneLabels[st.tone]+"（タップで切替）");
+  toneBtn.setAttribute("aria-label","Tone: "+toneLabels[st.tone]+" (tap to switch)");
   if(window.CM_applyTone)window.CM_applyTone(st.tone);
   arrivals=window.CM_updateNew(window.hatchWidget?st.seenDay:LAST,st.tone);
   var previous=!arrivals.length&&window.hatchWidget&&st.lastNew.length;
-  newLabel.textContent=previous?"前回":"NEW";
+  newLabel.textContent=previous?"Previous":"NEW";
   newCount.textContent=previous?st.lastNew.length:arrivals.length;
   newChip.style.opacity=previous?".6":"";
   newChip.style.display=arrivals.length||previous?"":"none";
@@ -364,7 +364,7 @@ function toggleNewPanel(){
   var batch=st.lastNew.map(function(id){return nodesById.get(id);}).filter(Boolean);
   newPanel.textContent="";
   var heading=document.createElement("h4");
-  heading.textContent="前回の新着（"+batch.length+"件）";
+  heading.textContent="Previous new ("+batch.length+" items)";
   newPanel.appendChild(heading);
   batch.forEach(function(n){
     var row=document.createElement("button");
@@ -413,7 +413,7 @@ function syncBadge(){
   var pr=periodRange();
   var show=!!pr&&searchRow.hidden;
   document.getElementById("cmxBadgeRow").style.display=show?"block":"none";
-  if(pr)periodBadgeText.textContent="期間 "+data.dates[pr[0]]+(pr[0]===pr[1]?"":" 〜 "+data.dates[pr[1]]);
+  if(pr)periodBadgeText.textContent="Period "+data.dates[pr[0]]+(pr[0]===pr[1]?"":" 〜 "+data.dates[pr[1]]);
 }
 periodBadge.addEventListener("click",function(){setSearchOpen(true);});
 document.getElementById("cmxPeriodBadgeClear").addEventListener("click",function(ev){ev.stopPropagation();clearPeriod();updateSearch();});
@@ -425,13 +425,13 @@ function applyPeriod(){
   if(!pr){periodCountEl.textContent="";return;}
   var ec=0;data.events.forEach(function(ev){if(ev.day>=pr[0]&&ev.day<=pr[1])ec++;});
   var nc=0;data.nodes.forEach(function(n){if(n.archived&&!aC.checked)return;if(n.day>=pr[0]&&n.day<=pr[1])nc++;});
-  periodCountEl.textContent="期間内（"+data.dates[pr[0]]+" 〜 "+data.dates[pr[1]]+"）：できごと "+ec+" 件・チャット "+nc+" 件";
+  periodCountEl.textContent="In period ("+data.dates[pr[0]]+" 〜 "+data.dates[pr[1]]+"): events "+ec+"  items, chats  "+nc+"  items";
 }
 function clearPeriod(){fromSel.value="";toSel.value="";applyPeriod();}
 fromSel.addEventListener("change",function(){applyPeriod();updateSearch();});
 toSel.addEventListener("change",function(){applyPeriod();updateSearch();});
 var dateEl2=document.getElementById("cg2Date");
-if(dateEl2){dateEl2.title="この日で絞る";dateEl2.addEventListener("click",function(){if(st.view!=="graph")return;var di=DAYIDX[dateEl2.textContent.trim()];if(di==null)return;fromSel.value=di;toSel.value=di;applyPeriod();if(searchRow.hidden)setSearchOpen(true);updateSearch();});}
+if(dateEl2){dateEl2.title="Filter to this day";dateEl2.addEventListener("click",function(){if(st.view!=="graph")return;var di=DAYIDX[dateEl2.textContent.trim()];if(di==null)return;fromSel.value=di;toSel.value=di;applyPeriod();if(searchRow.hidden)setSearchOpen(true);updateSearch();});}
 function setSearchOpen(open){
   searchRow.hidden=!open;
   togCls(searchBtn,"cmx-on",open);
@@ -471,7 +471,7 @@ function updateSearch(){
   }
   if(total>count){
     var more=document.createElement("span");more.className="cmx-more";
-    more.textContent="ほか "+(total-count)+" 件";
+    more.textContent="and "+(total-count)+"  items";
     searchResults.appendChild(more);
   }
 }

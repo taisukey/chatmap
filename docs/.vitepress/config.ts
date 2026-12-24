@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -150,6 +150,24 @@ const sidebarByKey: Record<string, typeof sidebarEn> = {}
 export default defineConfig({
   base: '/chatmap/',
   lang: 'ja',
+  // Each page's <html lang> follows the page's own language, taken from
+  // the same frontmatter `lang` the pair map above is built from, so an
+  // English page no longer serves lang="ja" (and vice versa).
+  transformPageData(pageData) {
+    pageData.lang = pageLang(pageData.relativePath)
+  },
+  // The SSR shell stamps <html lang> from the site-wide lang only, so
+  // the per-page value above never reaches the served bytes. Rewrite
+  // the attribute in the built files, from the same pageLang source.
+  buildEnd(siteConfig) {
+    for (const rel of scanMarkdown(srcDir)) {
+      const file = join(siteConfig.outDir, rel.replace(/\.md$/, '.html'))
+      if (!existsSync(file)) continue
+      const html = readFileSync(file, 'utf8')
+      const fixed = html.replace(/<html lang="[^"]*"/, `<html lang="${pageLang(rel)}"`)
+      if (fixed !== html) writeFileSync(file, fixed)
+    }
+  },
   title: 'chatmap',
   description:
     'One JSON in — graph, cards and tree out. A zero-dependency, single-file tool for mapping chats.',
