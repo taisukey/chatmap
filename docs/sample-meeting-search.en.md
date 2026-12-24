@@ -11,9 +11,7 @@ lang: en
 </style>
 
 <div class="pg pg-sample-meeting-search-en">
-<div class="sg-head"><a class="lockup" href="https://taisukey.github.io/" target="_blank" rel="noreferrer" aria-label="Studio Tico — Home" style="color:inherit;text-decoration:none">
-          <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span></span></a>
-<p><button type="button" id="modeBtn">mode: system</button></p></div>
+<div class="sg-head"><p><button type="button" id="modeBtn">mode: system</button></p></div>
 <header class="sq-head"><p class="sq-lang"><a href="sample-meeting-search.html">日本語</a> · <b>English</b> · <a href="./">chatmap</a></p>
 <h1>Cross-meeting search (prototype)</h1>
 <ul>

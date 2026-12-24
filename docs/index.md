@@ -19,8 +19,6 @@ lang: en
 
 <div class="pg pg-index">
 <div class="col">
-<a class="lockup" href="https://taisukey.github.io/" target="_blank" rel="noreferrer" aria-label="Studio Tico — Home" style="color:inherit;text-decoration:none">
-          <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span></span></a>
 <p class="muted" style="margin-top:14px">An open-source tool from <a href="https://studiotico.com/">studiotico.com</a></p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./public/images/logo-dark.svg"><img src="./public/images/logo-light.svg" alt="chatmap logo" width="88" height="88" style="display:block;margin:22px 0 2px"></picture>
 <h1># chatmap</h1>

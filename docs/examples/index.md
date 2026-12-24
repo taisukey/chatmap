@@ -19,8 +19,6 @@ lang: en
 
 <div class="pg pg-examples-index">
 <div class="col">
-<div class="lockup">
-          <span class="word">STUDIO&nbsp;TICO <span class="cursor" aria-hidden="true">█</span></span></div>
 <p class="muted" style="margin-top:14px">An open-source tool from <a href="https://studiotico.com/">studiotico.com</a></p>
 <h1># Examples</h1>
 <p>Each example is the stock template with only its data swapped.</p>
