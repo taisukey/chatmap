@@ -33,6 +33,7 @@ export default defineConfig({
     logo: '/favicon.svg',
     search: { provider: 'local' },
     nav: [
+      { text: 'Home', link: 'https://taisukey.github.io/' },
       { text: '入口', link: '/' },
       { text: 'Examples', link: '/examples/' },
       { text: '発話の横断検索', link: '/sample-meeting-search.html' },
