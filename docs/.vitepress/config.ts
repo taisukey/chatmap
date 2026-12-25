@@ -80,14 +80,16 @@ const sidebarEn = [
     text: 'Samples — Chat map',
     items: [
       { text: 'Chat map (English)', link: '/examples/chat-en.html' },
-      { text: 'v2 (English)', link: '/examples/chat-v2-en.html' }
+      { text: 'v2 (English)', link: '/examples/chat-v2-en.html' },
+      { text: 'v1 (English)', link: '/examples/chat-v1-en.html' }
     ]
   },
   {
     text: 'Samples — Parts list',
     items: [
       { text: 'Parts list (English)', link: '/examples/bom-en.html' },
-      { text: 'v2 (English)', link: '/examples/bom-v2-en.html' }
+      { text: 'v2 (English)', link: '/examples/bom-v2-en.html' },
+      { text: 'v1 (English)', link: '/examples/bom-v1-en.html' }
     ]
   },
   {
