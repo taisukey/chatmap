@@ -1,5 +1,5 @@
 ---
-title: "keifu は引っ越しました — 専用のリポジトリとデモ"
+title: "keifu の生まれと引っ越し（履歴）"
 lang: ja
 ---
 
@@ -19,15 +19,11 @@ lang: ja
 
 <div class="pg pg-examples-keifu-ja">
 <div class="col">
-<h1># keifu は引っ越しました</h1>
-<p>このページで実演していた単独ビューアは、専用の置き場へ移りました。このページは道しるべとして残してあります（旧デモのアドレスは、初期の npm リリースのホームページとして公開されていたため）。</p>
-
-<div class="card"><b><a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">ライブデモ</a></b><span>keifu 自身のサイトにある、API の全部入りコンソール——レイアウト、テーマ、読み込み（Mermaid／DOT／タイムライン記法）と書き出し。</span></div>
-<div class="card"><b><a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">エディタ</a></b><span>テキストを書けばグラフになる、編集の道具ページ。JSON／DOT の書き出しと共有リンク付き。</span></div>
-<div class="card"><b><a href="https://github.com/taisukey/keifu">GitHub — taisukey/keifu</a></b><span>ライブラリそのもの：依存ゼロの単一ファイル、変更履歴とアクセシビリティ声明。</span></div>
-<div class="card"><b><a href="https://www.npmjs.com/package/@taisukey/keifu">npm — @taisukey/keifu</a></b><span>npm install @taisukey/keifu</span></div>
-<p class="muted">keifu は 2026-11-26 に chat-map から切り出され、2026-11-27 に単独リポジトリへ移りました。chat-map は今も keifu で地図を描いています。</p>
-<p class="muted">← <a href="./index-ja.html">作例一覧</a> · <a href="https://taisukey.github.io/chatmap/index-ja.html">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<h1># keifu の生まれと引っ越し（履歴）</h1>
+<p>keifu は、このページで描いていた単独ビューアとして、chat-map の中で生まれました。2026-11-26 に chat-map から切り出され、2026-11-27 に単独のリポジトリへ移りました。このページは、その引っ越しの記録として残してあります——旧デモの住所は初期の npm リリースのホームページだったため、住所その物は残します。</p>
+<p>今の置き場：<a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">ライブデモ</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">エディタ</a> · <a href="https://github.com/taisukey/keifu">GitHub</a> · <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a></p>
+<p>chat-map は今も keifu で地図を描いています。</p>
+<p class="muted">← <a href="./index-ja.html">作例一覧</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 

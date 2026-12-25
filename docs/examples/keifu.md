@@ -1,5 +1,5 @@
 ---
-title: "keifu has moved — its own repository and demo"
+title: "keifu — a short history"
 lang: en
 ---
 
@@ -19,15 +19,11 @@ lang: en
 
 <div class="pg pg-examples-keifu">
 <div class="col">
-<h1># keifu has moved</h1>
-<p>The standalone viewer that used to be demonstrated on this page now lives in its own home. This page is kept as a signpost, because the old demo address was published (it was the homepage of an early npm release).</p>
-
-<div class="card"><b><a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">Live demo</a></b><span>The full API console — layouts, themes, imports (Mermaid / DOT / timeline text) and exports, on keifu's own site.</span></div>
-<div class="card"><b><a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a></b><span>Write text, get a graph: the text-editing tool page, with JSON / DOT export and share links.</span></div>
-<div class="card"><b><a href="https://github.com/taisukey/keifu">GitHub — taisukey/keifu</a></b><span>The library itself: one zero-dependency file, its changelog and its accessibility statement.</span></div>
-<div class="card"><b><a href="https://www.npmjs.com/package/@taisukey/keifu">npm — @taisukey/keifu</a></b><span>npm install @taisukey/keifu</span></div>
-<p class="muted">keifu was extracted from chat-map on 2026-11-26 and moved into the standalone repository on 2026-11-27. chat-map still renders its maps with it.</p>
-<p class="muted">← <a href="./">examples</a> · <a href="https://taisukey.github.io/chatmap/">chat-map</a> · <a href="https://studiotico.com">studiotico.com</a></p>
+<h1># keifu — a short history</h1>
+<p>keifu began as the single-file viewer drawn on this page, inside chat-map. It was separated from chat-map on 2026-11-26 and moved to its own repository on 2026-11-27. This page stays as the record of that move — the old demo address was the homepage of an early npm release, so the address itself is kept.</p>
+<p>Where keifu lives now: <a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">Live demo</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a> · <a href="https://github.com/taisukey/keifu">GitHub</a> · <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a></p>
+<p>chat-map still draws its maps with keifu.</p>
+<p class="muted">← <a href="./">Examples</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>
 </div>
 
