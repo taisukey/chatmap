@@ -192,6 +192,43 @@ lang: ja
 #cmxHoverCard img{width:100%;height:132px;object-fit:cover;object-position:top left;display:block;background:var(--hatch-widget-surface-muted)}
 #cmxHoverCard .t{font-weight:700;font-size:13px;margin:8px 11px 2px}
 #cmxHoverCard .r{font-size:11.5px;line-height:1.5;color:var(--hatch-widget-muted);margin:0 11px}
+
+/* --- chapter nav (you-are-here) --- */
+.cg2-wrap .cgnav{margin-top:10px}
+.cgnav-dd{position:relative;margin:0 0 8px}
+.cgnav-dd>button{font:inherit;font-size:12.5px;cursor:pointer;background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:999px;padding:5px 14px;color:var(--hatch-widget-text)}
+.cgnav-menu{display:none;position:absolute;left:0;top:100%;margin-top:6px;width:320px;max-width:86vw;background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);overflow:hidden;z-index:30}
+.cgnav-dd.open .cgnav-menu{display:block}
+.cgnav-item{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;padding:8px 12px;border:0;border-bottom:1px solid var(--hatch-widget-border);background:transparent;color:var(--hatch-widget-text);cursor:pointer}
+.cgnav-item:last-child{border-bottom:0}
+.cgnav-item .cgnav-no{color:#b07d00;font-family:ui-monospace,Menlo,Consolas,monospace;margin-right:8px}
+.cgnav-item .cgnav-nm{font-weight:600}
+.cgnav-item .cgnav-ct{float:right;color:var(--hatch-widget-muted);font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cgnav-item.cur{background:#fdf1cd}
+#cmxRoot.tone-dark .cgnav-item.cur{background:var(--hatch-widget-surface-muted);box-shadow:inset 3px 0 0 #e8a100}
+.cgnav-film{display:flex;align-items:stretch}
+.cgnav-btn{flex:0 0 auto;align-self:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);color:var(--hatch-widget-text);cursor:pointer;font-size:14px;line-height:1;padding:0;font-family:inherit}
+.cgnav-btn:disabled{opacity:.35;cursor:default}
+.cgnav-segs{flex:1 1 auto;display:flex;margin:0 10px;border:1px solid var(--hatch-widget-border);border-radius:8px;overflow:hidden}
+.cgnav-seg{flex:1 1 0;padding:6px 4px 5px;text-align:center;cursor:pointer;border-right:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface);position:relative}
+.cgnav-seg:last-child{border-right:0}
+.cgnav-seg:before,.cgnav-seg:after{content:"";position:absolute;left:50%;margin-left:-7px;width:14px;height:3px;background:var(--hatch-widget-border);border-radius:2px}
+.cgnav-seg:before{top:3px}
+.cgnav-seg:after{bottom:3px}
+.cgnav-sno{font-size:10.5px;color:#b07d00;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cgnav-snm{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--hatch-widget-text)}
+.cgnav-seg.cur{background:#e8a100}
+.cgnav-seg.cur .cgnav-sno,.cgnav-seg.cur .cgnav-snm{color:#26241f}
+.cgnav-seg.cur:before,.cgnav-seg.cur:after{background:rgba(38,36,31,.35)}
+.cgnav-read{display:flex;align-items:center;justify-content:center;margin-top:7px;font-size:12.5px;color:var(--hatch-widget-muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.cgnav-read>*{margin-right:22px}
+.cgnav-read>*:last-child{margin-right:0}
+.cgnav-read b{color:var(--hatch-widget-text);font-size:14px}
+#cg2Svg .cgnav-region{fill-opacity:.06;stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:6 5}
+#cg2Svg .cgnav-region.cur{fill-opacity:.13;stroke-opacity:1;stroke-width:2.4}
+#cg2Svg text.cgnav-rtitle{font-size:12.5px;font-weight:700}
+#cg2Svg text.cgnav-rcount{font-size:10px;font-weight:400;fill:#8a8271;fill:var(--hatch-widget-muted)}
+@media (max-width:640px){.cgnav-snm{font-size:10.5px}.cgnav-menu{width:280px}}
 </style>
 
 <div class="pg pg-chat-ja">
@@ -226,6 +263,9 @@ lang: ja
     <g id="cg2Nodes"></g>
   </svg><div class="cg2-zoom"><button type="button" id="cg2ZoomIn" aria-label="拡大">+</button><button type="button" id="cg2ZoomOut" aria-label="縮小">−</button></div>
   <div class="cg2-transport"><button class="cg2-play" id="cg2Play" type="button" aria-label="最初から再生">▶</button><input class="cg2-slider cmx-sliderrow" id="cg2Slider" type="range" min="0" step="1" value="0"></div></div>
+  <div class="cgnav"><div class="cgnav-dd" id="cgNavDd"><button type="button" id="cgNavDdBtn">目次 — 区画と状態 ▾</button><div class="cgnav-menu" id="cgNavMenu"></div></div>
+  <div class="cgnav-film"><button type="button" class="cgnav-btn" id="cgNavPrev" aria-label="前の区画">‹</button><div class="cgnav-segs" id="cgNavSegs"></div><button type="button" class="cgnav-btn" id="cgNavNext" aria-label="次の区画">›</button></div>
+  <div class="cgnav-read"><span>区画 <b id="cgNavFrac">- / -</b></span><span id="cgNavName"></span><span>拡大 <b id="cgNavZoom">100%</b></span></div></div>
   <div class="cg2-detail" id="cmxNewPanel" style="display:none"></div>
   <div class="cg2-detail" id="cg2Detail" style="display:none"></div>
   <div class="cg2-feed"><h5>HISTORIC TIMELINE</h5><div id="cg2Feed"></div></div>
