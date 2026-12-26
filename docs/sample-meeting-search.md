@@ -15,7 +15,7 @@ html.dark .pg-sample-meeting-search .sq-foot{color:#9a9aa0}
 
 <div class="pg pg-sample-meeting-search">
 <div class="sg-head"></div>
-<header class="sq-head"><p class="sq-lang"><b>日本語</b> · <a href="sample-meeting-search.en.html">English</a> · <a href="./">chatmap</a></p>
+<header class="sq-head">
 <h1>発話の横断検索（試作）</h1>
 <ul>
 <li>複数の会議をまたいで発話を探し、ヒットを前後の文脈つきで開くサンプルです。</li>

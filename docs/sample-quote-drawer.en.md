@@ -16,7 +16,7 @@ html.dark .pg-sample-quote-drawer-en .sq-foot{color:#9a9aa0}
 
 <div class="pg pg-sample-quote-drawer-en">
 <div class="sg-head"></div>
-<header class="sq-head"><p class="sq-lang"><a href="sample-quote-drawer.html">日本語</a> · <b>English</b> · <a href="./">chatmap</a></p>
+<header class="sq-head">
 <h1>Quote drawer (prototype)</h1>
 <ul>
 <li>A prototype for tracing utterances from meetings and chats, through the map and the ledger.</li>

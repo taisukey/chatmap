@@ -16,7 +16,7 @@ html.dark .pg-sample-quote-drawer .sq-foot{color:#9a9aa0}
 
 <div class="pg pg-sample-quote-drawer">
 <div class="sg-head"></div>
-<header class="sq-head"><p class="sq-lang"><b>日本語</b> · <a href="sample-quote-drawer.en.html">English</a> · <a href="./">chatmap</a></p>
+<header class="sq-head">
 <h1>引用ドロワー（試作）</h1>
 <ul>
 <li>会議やチャットの発話を、地図と台帳から辿る試作です。</li>

@@ -15,7 +15,7 @@ html.dark .pg-sample-meeting-search-en .sq-foot{color:#9a9aa0}
 
 <div class="pg pg-sample-meeting-search-en">
 <div class="sg-head"></div>
-<header class="sq-head"><p class="sq-lang"><a href="sample-meeting-search.html">日本語</a> · <b>English</b> · <a href="./">chatmap</a></p>
+<header class="sq-head">
 <h1>Cross-meeting search (prototype)</h1>
 <ul>
 <li>A sample that searches utterances across several meetings, and opens each hit with the utterances around it.</li>

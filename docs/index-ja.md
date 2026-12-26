@@ -21,7 +21,6 @@ lang: ja
 
 <div class="pg pg-index">
 <div class="col">
-<p class="muted" style="margin-top:14px">studiotico.com が公開するオープンソースの道具です</p>
 <img class="kflogo-l" src="./public/images/logo-light.svg" alt="chatmap ロゴ" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/images/logo-dark.svg" alt="chatmap ロゴ" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># chatmap</h1>
 <p>1つの JSON を渡せば、グラフ／カード／ツリー。
