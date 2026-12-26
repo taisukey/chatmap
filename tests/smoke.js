@@ -74,6 +74,7 @@ async function checkBasic(file) {
 }
 
 (async function () {
+  await checkFull("chat-map-template-v24.html");
   await checkFull("chat-map-template-v23.html");
   await checkFull("chat-map-template-v22.html");
   await checkFull("chat-map-template-v21.html");

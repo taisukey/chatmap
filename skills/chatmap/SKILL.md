@@ -67,7 +67,9 @@ window.CM_DATA = {
 - Node: `{ id, label, cluster, day, role }`. `cluster` groups threads
   by theme and carries the colour; `role` is a one-line description of
   what the thread is for. Archived threads can be marked and toggled
-  out of sight rather than deleted from the data.
+  out of sight rather than deleted from the data. A node may also
+  carry `img` (an image URL): the graph then shows a hover preview
+  card — image, label and role — for that thread.
 - Edge: `{ a, b, t, day, note }`. The relation type `t` is one of
   `branch` (a topic split into its own thread), `hov` (work was
   explicitly handed over), `cron` (a scheduled job delivers into
@@ -95,7 +97,11 @@ will misread non-ASCII labels as mojibake.
 5. Inject the result as `window.CM_DATA` into the template and hand
    over the standalone HTML. The graph view gives the force layout,
    day slider, playback, synchronised timeline feed, tap-for-details,
-   search, and archived toggle; cards and tree read the same data.
+   search, hover previews for threads that carry an image, chapter
+   navigation under the graph (a film strip of the clusters, a
+   contents dropdown and an n / N readout — jumping to a chapter
+   glides to fit its nodes), and the archived toggle; cards and tree
+   read the same data.
 
 ## What it does not do
 

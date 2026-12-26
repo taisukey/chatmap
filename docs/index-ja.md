@@ -53,7 +53,7 @@ One JSON in — graph, cards and tree out. Zero dependencies, one HTML file.</p>
 <h2>## 入手</h2>
 <ul>
 <li><a href="https://github.com/taisukey/chatmap">GitHub リポジトリ</a>——テンプレート、テスト、README</li>
-<li>既定のテンプレート：<a href="https://github.com/taisukey/chatmap/blob/main/assets/chat-map-template-v23.html">assets/chat-map-template-v23.html</a>——ダウンロードしてテキストエディタで開き、<code>window.CM_DATA</code> を探して、その1オブジェクトを自分のデータに差し替え、保存してダブルクリック。それで終わりです。</li>
+<li>既定のテンプレート：<a href="https://github.com/taisukey/chatmap/blob/main/assets/chat-map-template-v24.html">assets/chat-map-template-v24.html</a>——ダウンロードしてテキストエディタで開き、<code>window.CM_DATA</code> を探して、その1オブジェクトを自分のデータに差し替え、保存してダブルクリック。それで終わりです。</li>
 <li>作り手は <a href="https://studiotico.com/">Studio Tico</a></li>
 </ul>
 </div>

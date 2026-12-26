@@ -68,12 +68,13 @@ What changed in each version is in the commit history and the releases; the demo
 
 ## Which template should I use?
 
-The skill renders with `assets/chat-map-template-v23.html` (v2.3, current), which carries everything: graph / cards / tree, search with a date-range filter that stays applied until you clear it, the new-arrival highlight, the three tones, chapter navigation under the graph, and hover previews for chats that carry an image. (The file name follows the template generation, not the release number.) Older templates stay in the repo:
+The skill renders with `assets/chat-map-template-v24.html` (v2.4, current), which carries everything: graph / cards / tree, search with a date-range filter that stays applied until you clear it, the new-arrival highlight, the three tones, chapter navigation under the graph, and hover previews for chats that carry an image. (The file name follows the template generation, not the release number.) Older templates stay in the repo:
 
 - **v1** (`assets/chat-map-template.html`) — the original graph-only map, the lightest option.
 - **v2** (`assets/chat-map-template-v2.html`) — graph + cards, from before the tree view and the mono tone.
 - **v2.1** (`assets/chat-map-template-v21.html`) — no date-range filter.
 - **v2.2** (`assets/chat-map-template-v22.html`) — the date-range filter, before it learned to stay applied.
+- **v2.3** (`assets/chat-map-template-v23.html`) — the date-range filter that stays applied, before hover previews and chapter navigation joined the template itself.
 
 ## Standalone viewer — one HTML file, your data
 
@@ -81,7 +82,7 @@ Nothing about the viewer is specific to chats. Give it nodes and edges as JSON �
 
 No Node.js, no npm, no build step. Three steps:
 
-1. Download [`assets/chat-map-template-v23.html`](assets/chat-map-template-v23.html) and rename it to `my-map.html`.
+1. Download [`assets/chat-map-template-v24.html`](assets/chat-map-template-v24.html) and rename it to `my-map.html`.
 2. Open it in a text editor and search for `window.CM_DATA`.
 3. Replace that one object with your data, save, and double-click the file.
 
@@ -177,8 +178,9 @@ Optional: timeline entries can link to Obsidian summary notes via `obsidian://` 
 <summary><b>Layout</b></summary>
 
 - `SKILL.md` — the skill itself
-- `assets/chat-map-template-v23.html` — the unified widget (graph / cards / tree × standard / dark / mono, date-range filter that stays applied)
-- `assets/chat-map-template-v22.html` — the previous unified widget (date-range filter)
+- `assets/chat-map-template-v24.html` — the unified widget (graph / cards / tree × standard / dark / mono, date-range filter that stays applied, hover previews, chapter navigation)
+- `assets/chat-map-template-v23.html` — the previous unified widget (date-range filter that stays applied)
+- `assets/chat-map-template-v22.html` — the date-range filter, before it learned to stay applied
 - `assets/chat-map-template-v21.html` — no date-range filter
 - `assets/chat-map-template-v2.html` — graph / cards only
 - `assets/chat-map-template.html` — the original graph-only template (v1)

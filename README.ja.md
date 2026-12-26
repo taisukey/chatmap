@@ -67,12 +67,13 @@ h.setLayout("hierarchy");   // or "force" / "timeline"
 
 ## どのテンプレートを使うか
 
-スキルは `assets/chat-map-template-v23.html`（v2.3、現行）で描画します。グラフ／カード／ツリー、解除するまで効き続ける期間フィルタ付き検索、新着ハイライト、色調3種、グラフ下の区画ナビ、画像を持つチャットのホバープレビューの全部入りです（ファイル名はリリース番号でなくテンプレートの世代を表します）。古いテンプレートもリポジトリに残しています：
+スキルは `assets/chat-map-template-v24.html`（v2.4、現行）で描画します。グラフ／カード／ツリー、解除するまで効き続ける期間フィルタ付き検索、新着ハイライト、色調3種、グラフ下の区画ナビ、画像を持つチャットのホバープレビューの全部入りです（ファイル名はリリース番号でなくテンプレートの世代を表します）。古いテンプレートもリポジトリに残しています：
 
 - **v1**（`assets/chat-map-template.html`）— 初代のグラフだけの地図。いちばん軽い選択です
 - **v2**（`assets/chat-map-template-v2.html`）— グラフ＋カード。ツリー表示と mono の色調が入る前の版です
 - **v2.1**（`assets/chat-map-template-v21.html`）— 期間フィルタが入る前の版です
 - **v2.2**（`assets/chat-map-template-v22.html`）— 期間フィルタ入り。ただし検索を閉じると解除される版です
+- **v2.3**（`assets/chat-map-template-v23.html`）— 解除まで効く期間フィルタ入り。ホバープレビューと区画ナビがテンプレート自体に入る前の版です
 
 ## 単体ビューア — HTML ファイル1つ、自分のデータで
 
@@ -80,7 +81,7 @@ h.setLayout("hierarchy");   // or "force" / "timeline"
 
 Node.js も npm もビルドも要りません。手順は3つです：
 
-1. [`assets/chat-map-template-v23.html`](assets/chat-map-template-v23.html) をダウンロードして `my-map.html` に名前を変える
+1. [`assets/chat-map-template-v24.html`](assets/chat-map-template-v24.html) をダウンロードして `my-map.html` に名前を変える
 2. テキストエディタで開き、`window.CM_DATA` を検索する
 3. そのオブジェクト1つを自分のデータに置き換えて保存し、ダブルクリックで開く
 
@@ -176,8 +177,9 @@ window.CM_DATA = {
 <summary><b>構成</b></summary>
 
 - `SKILL.md` — スキルそのもの
-- `assets/chat-map-template-v23.html` — 統合ウィジェット（グラフ／カード／ツリー × 標準／ダーク／mono、解除まで効く期間フィルタ付き）
-- `assets/chat-map-template-v22.html` — 1つ前の統合ウィジェット（期間フィルタ付き）
+- `assets/chat-map-template-v24.html` — 統合ウィジェット（グラフ／カード／ツリー × 標準／ダーク／mono、解除まで効く期間フィルタ、ホバープレビュー、区画ナビ付き）
+- `assets/chat-map-template-v23.html` — 1つ前の統合ウィジェット（解除まで効く期間フィルタ付き）
+- `assets/chat-map-template-v22.html` — 期間フィルタ付き（検索を閉じると解除される版）
 - `assets/chat-map-template-v21.html` — 期間フィルタなし
 - `assets/chat-map-template-v2.html` — 前の統合ウィジェット（グラフ／カード）
 - `assets/chat-map-template.html` — 初代のグラフだけのテンプレート（v1）

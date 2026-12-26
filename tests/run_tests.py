@@ -20,12 +20,14 @@ TEMPLATES = {
     "v2.1": "chat-map-template-v21.html",
     "v2.2": "chat-map-template-v22.html",
     "v2.3": "chat-map-template-v23.html",
+    "v2.4": "chat-map-template-v24.html",
 }
 CONTROLS = {
     "v2": ("cmxVGraph", "cmxVCards", "cmxTStd", "cmxTDark"),
     "v2.1": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
     "v2.2": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
     "v2.3": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
+    "v2.4": ("cmxVGraph", "cmxVCards", "cmxVTree", "cmxToneBtn"),
 }
 
 
@@ -424,7 +426,7 @@ def main():
             results.append(True)
 
     def current_allowed():
-        return allowed_values(Markup(template("v2.3")))
+        return allowed_values(Markup(template("v2.4")))
 
     def check_external():
         validate(read_json(args.data), *current_allowed())
@@ -445,7 +447,7 @@ def main():
             check(f"{version} definition count", check_definition, version)
             for control in CONTROLS.get(version, ()):
                 check(f"{version} {control}", check_control, version, control)
-            if version in ("v2.1", "v2.2", "v2.3"):
+            if version in ("v2.1", "v2.2", "v2.3", "v2.4"):
                 check(f"{version} tone cycle", check_tone_cycle, version)
                 check(f"{version} vaultIOS", check_vault_ios, version)
                 check(f"{version} graph note vault", check_note_vault, version, "noteURL", "vaultName")
@@ -464,12 +466,18 @@ def main():
                 for jump in ("CM_cardGo", "CM_treeGo"):
                     check(f"{version} {jump}", check_search_jump, version, jump)
                 check(f"{version} card data-nid", check_card_node_id, version)
-            if version in ("v2.2", "v2.3"):
+            if version in ("v2.2", "v2.3", "v2.4"):
                 for element in ("cmxFrom", "cmxTo", "cmxPeriodCount"):
                     check(f"{version} {element}", check_element, version, element)
-            if version == "v2.3":
+            if version in ("v2.3", "v2.4"):
                 for element in ("cmxBadgeRow", "cmxPeriodBadge",
                                 "cmxPeriodBadgeText", "cmxPeriodBadgeClear"):
+                    check(f"{version} {element}", check_element, version, element)
+            if version == "v2.4":
+                for element in ("cmxHoverCard", "cgNavDd", "cgNavDdBtn",
+                                "cgNavMenu", "cgNavSegs", "cgNavPrev",
+                                "cgNavNext", "cgNavFrac", "cgNavName",
+                                "cgNavZoom"):
                     check(f"{version} {element}", check_element, version, element)
             check(f"{version} sample CM_DATA", check_sample, version)
 
