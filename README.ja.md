@@ -227,6 +227,7 @@ python3 tests/run_tests.py
 - 文法そのもの：[keifu 文法 1](https://taisukey.github.io/keifu/grammar.ja.html) — 言葉での仕様。JSON Schema と適合の案内もここから辿れます。
 - 変換器：[変換器の型](https://taisukey.github.io/keifu/converters.ja.html) — 一家の変換器が守る約束と、それを測るペアフィクスチャ。
 
+変更履歴は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ---
 

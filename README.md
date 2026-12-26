@@ -228,6 +228,7 @@ One grammar, a renderer for each role:
 - The grammar itself: [keifu grammar 1](https://taisukey.github.io/keifu/grammar.html) — the spec in words, with the JSON Schema and the conformance guide.
 - Converters: [the converter contract](https://taisukey.github.io/keifu/converters.html) — the promises every converter in the family keeps, and the pair fixture that checks them.
 
+The version history lives in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
