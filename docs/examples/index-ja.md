@@ -19,7 +19,6 @@ lang: ja
 
 <div class="pg pg-examples-index">
 <div class="col">
-<p class="muted" style="margin-top:14px"><a href="https://studiotico.com/">studiotico.com</a> から公開している、オープンソースの道具です</p>
 <h1># 作例一覧</h1>
 <p>作例はどれも、テンプレートそのままにデータだけ差し替えたものです。</p>
 
