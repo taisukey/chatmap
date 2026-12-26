@@ -68,7 +68,7 @@ What changed in each version is in the commit history and the releases; the demo
 
 ## Which template should I use?
 
-The skill renders with `assets/chat-map-template-v23.html` (v2.3, current), which carries everything: graph / cards / tree, search with a date-range filter that stays applied until you clear it, the new-arrival highlight, and the three tones. (The file name follows the template generation, not the release number.) Older templates stay in the repo:
+The skill renders with `assets/chat-map-template-v23.html` (v2.3, current), which carries everything: graph / cards / tree, search with a date-range filter that stays applied until you clear it, the new-arrival highlight, the three tones, chapter navigation under the graph, and hover previews for chats that carry an image. (The file name follows the template generation, not the release number.) Older templates stay in the repo:
 
 - **v1** (`assets/chat-map-template.html`) — the original graph-only map, the lightest option.
 - **v2** (`assets/chat-map-template-v2.html`) — graph + cards, from before the tree view and the mono tone.
@@ -142,6 +142,8 @@ titles and dates are enough.
 - **Three views** — force-directed graph with timeline playback, grouped cards, and a foldable tree
 - **Three tones** — standard, dark, and monochrome (mono)
 - **Details on tap** — each thread's role, its birthday, and its dated connections
+- **Chapter navigation** — a film strip under the graph moves cluster by cluster, gliding to fit each one, with a readout of where you are (chapter n of N, zoom level)
+- **Hover previews** — a chat that carries an image shows a small preview card on hover
 
 <p>
 <img src="docs/images/graph-en.png" width="49%" alt="Graph view, standard tone">
