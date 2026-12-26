@@ -21,7 +21,6 @@ lang: en
 
 <div class="pg pg-index">
 <div class="col">
-<p class="muted" style="margin-top:14px">An open-source tool from <a href="https://studiotico.com/">studiotico.com</a></p>
 <img class="kflogo-l" src="./public/images/logo-light.svg" alt="chatmap logo" width="88" height="88" style="margin:22px 0 2px"><img class="kflogo-d" src="./public/images/logo-dark.svg" alt="chatmap logo" width="88" height="88" style="margin:22px 0 2px" aria-hidden="true">
 <h1># chatmap</h1>
 <p>One JSON in — graph, cards and tree out.
