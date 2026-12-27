@@ -339,6 +339,33 @@ def check_frontmatter():
     return "name and description found"
 
 
+def check_css_guard():
+    # Two shapes must never come back in the Pages sources (docs/):
+    # a class token containing a dot (never matches its selector, so
+    # the page design silently dies), and a .pg-*.en compound selector
+    # in page styles (specificity +0,1,0 over the Japanese form, so
+    # dormant rules can fire in English only). English wrappers use
+    # the suffix form (pg-x-en) instead.
+    docs = ROOT / "docs"
+    problems = []
+    pages = sorted(p for p in docs.rglob("*.md")
+                   if "node_modules" not in p.parts and "dist" not in p.parts)
+    for page in pages:
+        source = page.read_text(encoding="utf-8")
+        # Markup inside fenced code blocks is documentation, not DOM.
+        source = re.sub(r"^(```|~~~)[\s\S]*?^\1", "", source, flags=re.M)
+        rel = page.relative_to(docs)
+        for match in re.finditer(r'(?<![:\w-])class="([^"]*)"', source):
+            for token in match.group(1).split():
+                if "." in token:
+                    problems.append(f"{rel}: class token {token!r} contains a dot")
+        for style in re.finditer(r"<style[^>]*>([\s\S]*?)</style>", source):
+            for match in re.finditer(r"\.pg-[A-Za-z0-9_-]+\.en(?![A-Za-z0-9_-])", style.group(1)):
+                problems.append(f"{rel}: compound selector {match.group(0)!r} in page styles")
+    require(not problems, "; ".join(problems[:5]))
+    return f"{len(pages)} pages clean"
+
+
 def check_scrub(denylist):
     # Build the placeholder without placing its literal in the scanned tree.
     terms = ["TODO_" + "SCRUB_CHECK"]
@@ -485,6 +512,7 @@ def main():
                      "day_out_of_range", "bad_cluster", "bad_edge_type", "non_ascending_dates"):
             check(f"fixture {rule}", check_fixture, rule, current_allowed)
         check("README relative targets", check_readme)
+        check("CSS guard (Pages sources)", check_css_guard)
         check("SKILL YAML frontmatter", check_frontmatter)
         check("shared kit identity", check_kit_identity)
         check("executable smoke (jsdom)", check_smoke)
