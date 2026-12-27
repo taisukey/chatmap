@@ -1,6 +1,9 @@
 ---
 title: "keifu — a short history"
 lang: en
+next:
+  text: 'Entrance — one JSON in'
+  link: '/'
 ---
 
 <style>

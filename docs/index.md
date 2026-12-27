@@ -1,6 +1,7 @@
 ---
 title: "chatmap — one JSON in, graph / cards / tree out"
 lang: en
+prev: false
 ---
 
 <style>

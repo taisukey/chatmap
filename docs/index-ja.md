@@ -1,6 +1,7 @@
 ---
 title: "chatmap — 1つの JSON から、グラフ／カード／ツリー"
 lang: ja
+prev: false
 ---
 
 <style>

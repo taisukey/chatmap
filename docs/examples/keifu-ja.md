@@ -1,6 +1,9 @@
 ---
 title: "keifu の生まれと引っ越し（履歴）"
 lang: ja
+next:
+  text: '入口 — 1つの JSON から'
+  link: '/index-ja.html'
 ---
 
 <style>
