@@ -63,7 +63,7 @@ html.dark .pg-sample-meeting-search-en .sq-foot{color:#9a9aa0}
 <p id="cm3Guide"></p>
 <div id="cm3Hits"></div>
 </div></main>
-<footer class="sq-foot">The "Source" link is not connected in this prototype. In the real thing it jumps to that moment in the transcript. · <a href="https://github.com/taisukey/chatmap">GitHub</a> · Sibling samples: <a href="sample-quote-drawer.en.html">Quote drawer</a> · <a href="https://taisukey.github.io/ohgi/sample-meeting.en.html" target="_blank" rel="noreferrer">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.en.html" target="_blank" rel="noreferrer">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.en.html" target="_blank" rel="noreferrer">keifu-tui</a></footer>
+<footer class="sq-foot">The "Source" link is not connected in this prototype. In the real thing it jumps to that moment in the transcript. · <a href="https://github.com/taisukey/chatmap">GitHub</a> · Sibling samples: <a href="sample-quote-drawer.en.html">Quote drawer</a> · <a href="https://taisukey.github.io/ohgi/sample-meeting.en.html" target="_self" rel="noreferrer">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.en.html" target="_self" rel="noreferrer">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.en.html" target="_self" rel="noreferrer">keifu-tui</a></footer>
 <div style="max-width:760px;margin:0 auto;padding:0 16px"></div>
 </div>
 

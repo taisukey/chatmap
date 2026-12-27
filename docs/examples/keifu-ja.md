@@ -24,7 +24,7 @@ next:
 <div class="col">
 <h1># keifu の生まれと引っ越し（履歴）</h1>
 <p>keifu は、このページで描いていた単独ビューアとして、chat-map の中で生まれました。2026-11-26 に chat-map から切り出され、2026-11-27 に単独のリポジトリへ移りました。このページは、その引っ越しの記録として残してあります——旧デモの住所は初期の npm リリースのホームページだったため、住所その物は残します。</p>
-<p>今の置き場：<a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">ライブデモ</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">エディタ</a> · <a href="https://github.com/taisukey/keifu">GitHub</a> · <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a></p>
+<p>今の置き場：<a href="https://taisukey.github.io/keifu/demo.html" target="_self" rel="noreferrer">ライブデモ</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_self" rel="noreferrer">エディタ</a> · <a href="https://github.com/taisukey/keifu">GitHub</a> · <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a></p>
 <p>chat-map は今も keifu で地図を描いています。</p>
 <p class="muted">← <a href="./index-ja.html">作例一覧</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>

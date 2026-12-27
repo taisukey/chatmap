@@ -24,7 +24,7 @@ next:
 <div class="col">
 <h1># keifu — a short history</h1>
 <p>keifu began as the single-file viewer drawn on this page, inside chat-map. It was separated from chat-map on 2026-11-26 and moved to its own repository on 2026-11-27. This page stays as the record of that move — the old demo address was the homepage of an early npm release, so the address itself is kept.</p>
-<p>Where keifu lives now: <a href="https://taisukey.github.io/keifu/demo.html" target="_blank" rel="noreferrer">Live demo</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_blank" rel="noreferrer">Editor</a> · <a href="https://github.com/taisukey/keifu">GitHub</a> · <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a></p>
+<p>Where keifu lives now: <a href="https://taisukey.github.io/keifu/demo.html" target="_self" rel="noreferrer">Live demo</a> · <a href="https://taisukey.github.io/keifu/edit.html" target="_self" rel="noreferrer">Editor</a> · <a href="https://github.com/taisukey/keifu">GitHub</a> · <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a></p>
 <p>chat-map still draws its maps with keifu.</p>
 <p class="muted">← <a href="./">Examples</a> · <a href="https://studiotico.com">studiotico.com</a></p>
 </div>

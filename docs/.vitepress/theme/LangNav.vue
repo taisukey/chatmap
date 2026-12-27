@@ -49,9 +49,13 @@ const NAV: Record<Lang, { text: string; link: string }[]> = {
 const items = computed(() =>
   NAV[lang.value].map((item) => {
     const external = /^https?:\/\//.test(item.link)
+    const family =
+      item.link === 'https://taisukey.github.io' ||
+      item.link.startsWith('https://taisukey.github.io/')
     return {
       ...item,
       external,
+      target: external ? (family ? '_self' : '_blank') : undefined,
       href: external ? item.link : withBase(item.link)
     }
   })
@@ -73,7 +77,7 @@ const closeScreen = inject<(() => void) | undefined>('close-screen', undefined)
       :key="item.href"
       class="lang-nav-screen-link"
       :href="item.href"
-      :target="item.external ? '_blank' : undefined"
+      :target="item.target"
       :rel="item.external ? 'noreferrer' : undefined"
       @click="closeScreen?.()"
       >{{ item.text }}</a
@@ -85,7 +89,7 @@ const closeScreen = inject<(() => void) | undefined>('close-screen', undefined)
       :key="item.href"
       class="lang-nav-link"
       :href="item.href"
-      :target="item.external ? '_blank' : undefined"
+      :target="item.target"
       :rel="item.external ? 'noreferrer' : undefined"
       >{{ item.text }}</a
     >

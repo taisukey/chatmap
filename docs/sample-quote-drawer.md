@@ -78,7 +78,7 @@ html.dark .pg-sample-quote-drawer .sq-foot{color:#9a9aa0}
 </div>
 </div></div>
 </main>
-<footer class="sq-foot">試作のため「原文へ」は未接続です。実物では文字起こしの該当時刻へ飛ぶ想定です。 · <a href="https://github.com/taisukey/chatmap">GitHub</a> · 兄弟サンプル：<a href="sample-meeting-search.html">発話の横断検索</a> · <a href="https://taisukey.github.io/ohgi/sample-meeting.html" target="_blank" rel="noreferrer">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.html" target="_blank" rel="noreferrer">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.html" target="_blank" rel="noreferrer">keifu-tui</a></footer>
+<footer class="sq-foot">試作のため「原文へ」は未接続です。実物では文字起こしの該当時刻へ飛ぶ想定です。 · <a href="https://github.com/taisukey/chatmap">GitHub</a> · 兄弟サンプル：<a href="sample-meeting-search.html">発話の横断検索</a> · <a href="https://taisukey.github.io/ohgi/sample-meeting.html" target="_self" rel="noreferrer">ohgi</a> · <a href="https://taisukey.github.io/holon/sample-meeting.html" target="_self" rel="noreferrer">holon</a> · <a href="https://taisukey.github.io/keifu-tui/sample-meeting.html" target="_self" rel="noreferrer">keifu-tui</a></footer>
 <div style="max-width:760px;margin:0 auto;padding:0 16px"></div>
 </div>
 
