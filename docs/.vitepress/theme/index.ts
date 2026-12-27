@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 import './custom.css'
+import './kit.css'
 import Footer from './Footer.vue'
 import LangNav from './LangNav.vue'
 import PairLink from './PairLink.vue'
