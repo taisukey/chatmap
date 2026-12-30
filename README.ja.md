@@ -234,3 +234,5 @@ python3 tests/run_tests.py
 ---
 
 taisukey が Muse と作成。このリポジトリのコミットには `Co-authored-by: Muse` のトレーラを付け、AI との協働を最初から開示しています。
+
+保守は [Studio Tico](https://studiotico.com/) が行っています。

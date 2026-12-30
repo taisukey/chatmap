@@ -235,3 +235,5 @@ The version history lives in [CHANGELOG.md](CHANGELOG.md).
 ---
 
 Created by taisukey with Muse. Commits to this repository carry a `Co-authored-by: Muse` trailer — AI collaboration is disclosed upfront, on purpose.
+
+Maintained by [Studio Tico](https://studiotico.com/).
